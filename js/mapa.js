@@ -18,9 +18,12 @@ document.querySelectorAll('.trail').forEach(tr=>{
     mask.style.strokeDasharray=L;path.style.strokeDasharray='1 '+(SP-1);path.style.strokeDashoffset=((SP-sT%SP)%SP).toFixed(2);
     let pf=0,pm=0;
     if(d.pause){const[px,py,ms]=d.pause.split(',').map(Number);let b=1e9;for(let s=0;s<=E;s+=1){const q=path.getPointAtLength(s),h=Math.hypot(q.x-px,q.y-py);if(h<b){b=h;pf=s/E}}pm=ms}
-    return{g,path,mask,hd,L,E,sT,t0:+d.t0,t1:+d.t1,cmp:!!d.cmp,fade:d.fade?+d.fade:0,pf,pm,G:d.cmp?60:(hd?9:0)};
+    const im=d.cm!=null?svg.querySelector('.tcm[data-ln="'+[...svg.querySelectorAll('.ln')].indexOf(g)+'"]'):null;
+    return{g,path,mask,hd,im,L,E,sT,t0:+d.t0,t1:+d.t1,cmp:!!d.cmp,fade:d.fade?+d.fade:0,pf,pm,G:d.cmp?60:(im?34:(hd?9:0))};
   });
-  const cm=ls.find(l=>l.cmp);if(!cm)tr.classList.add('tcl');
+  const cm=ls.find(l=>l.cmp);if(!cm&&tc)tr.classList.add('tcl');
+  // Varias brújulas que se juntan en una sola (testimonios)
+  const[mt,md]=(o.merge||'0,0').split(',').map(Number);
   // Avance de cada línea; si la brújula duda (pause), se detiene y mira a un lado y a otro
   const prog=(l,t)=>{const T=l.t1-l.t0,u=t-l.t0;if(!l.pm)return[ease(cl(u/T)),0];
     const Tm=T-l.pm,T1=Tm*l.pf,T2=Tm-T1;
@@ -28,13 +31,17 @@ document.querySelectorAll('.trail').forEach(tr=>{
     if(u<T1+l.pm){const w=(u-T1)/l.pm;return[l.pf,38*Math.sin(3*Math.PI*w)*Math.sin(Math.PI*w)]}
     return[l.pf+(1-l.pf)*ease(cl((u-T1-l.pm)/T2)),0]};
   const draw=t=>{ls.forEach(l=>{const[p,w]=prog(l,t),dist=l.E*p;
-      l.mask.style.strokeDashoffset=l.L-Math.min(l.sT+.8,Math.max(0,dist-l.G));
+      const km=md?ease(cl((t-mt)/md)):0;
+      l.mask.style.strokeDashoffset=l.L-Math.min(l.sT+.8,Math.max(0,dist-l.G*(1-km)));
+      if(l.im){const q=l.path.getPointAtLength(dist),x=q.x+(sx-q.x)*km,y=q.y+(sy-q.y)*km,z=64+44*km;
+        l.im.setAttribute('width',z.toFixed(1));l.im.setAttribute('height',z.toFixed(1));l.im.setAttribute('x',(x-z/2).toFixed(1));l.im.setAttribute('y',(y-z/2).toFixed(1));
+        l.im.style.transform='rotate('+(-540*(1-p)).toFixed(1)+'deg)';l.im.style.opacity=t<l.t0?0:1}
       if(l.hd){const q=l.path.getPointAtLength(dist);l.hd.setAttribute('cx',q.x.toFixed(1));l.hd.setAttribute('cy',q.y.toFixed(1));l.hd.classList.toggle('off',dist>=l.sT||u0(l,t))}
       if(l.cmp){const q=l.path.getPointAtLength(dist);tc.setAttribute('x',(q.x-54).toFixed(1));tc.setAttribute('y',(q.y-54).toFixed(1));tc.style.transform='rotate('+(-540*(1-p)+w).toFixed(1)+'deg)'}
       if(l.fade&&t>=l.fade)l.g.classList.add('fd')});
     if(t>=+o.done)tr.classList.add('done');if(o.tcl&&t>=+o.tcl)tr.classList.add('arr')};
   const u0=(l,t)=>t<l.t0;
-  const END=Math.max(...ls.map(l=>l.t1),+o.done,+(o.tcl||0))+50;
+  const END=Math.max(...ls.map(l=>l.t1),+o.done,+(o.tcl||0),mt+md)+50;
   if(reduce){draw(END);return}
   draw(0);const t0=performance.now()+200;
   (function s(t){const e=Math.max(0,t-t0);draw(e);if(e<END)requestAnimationFrame(s)})(t0);

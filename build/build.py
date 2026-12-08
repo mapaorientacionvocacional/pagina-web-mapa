@@ -61,52 +61,41 @@ FOOT = f'''</main>
 # Cada línea: d, inicio y fin (ms), opciones: cmp (la brújula la recorre), sun (termina en el sol),
 # max (fracción que se dibuja), hd (punto que avanza), fade (ms en que se desvanece), pause "x,y,ms" (la brújula duda)
 TRAILS = {
-    # Jóvenes: el camino se abre en tres; la brújula duda, elige uno y llega al sol
-    "jovenes": dict(sx=520, sy=70, done=3000, lines=[
-        dict(d="M200 205 C 240 150, 262 112, 310 86 S 372 50, 420 44", t0=1650, t1=2550, mx=.62, fade=2700),
-        dict(d="M200 205 C 250 236, 300 262, 362 262 S 440 246, 490 270", t0=1650, t1=2550, mx=.6, fade=2700),
-        dict(d="M20 250 C 90 250, 130 215, 200 205 S 318 196, 372 150 S 470 70, 520 70", t0=0, t1=4400, cmp=1, sun=1, pause="200,205,1100"),
-    ]),
-    # Escuelas: varios alumnos salen de puntos distintos, se juntan y llegan juntos al sol
-    "escuelas": dict(sx=520, sy=70, done=2700, lines=[
-        dict(d="M20 40 C 120 40, 200 120, 290 168", t0=0, t1=1800),
-        dict(d="M20 282 C 130 282, 210 220, 290 168", t0=150, t1=1850),
-        dict(d="M150 296 C 190 250, 240 200, 290 168", t0=300, t1=1800),
-        dict(d="M20 160 C 120 160, 210 172, 290 168 S 430 110, 520 70", t0=0, t1=3900, cmp=1, sun=1, pause="290,168,450"),
-    ]),
-    # Testimonios: cuatro caminos distintos, cada uno con su punto, llegan al mismo sol
-    "testimonios": dict(sx=520, sy=70, done=2300, tcl=2900, lines=[
-        dict(d="M20 110 C 150 50, 300 150, 520 70", t0=0, t1=2200, sun=1, hd=1),
-        dict(d="M20 262 C 140 242, 250 142, 380 132 S 480 92, 520 70", t0=300, t1=2500, sun=1, hd=1),
-        dict(d="M170 296 C 220 232, 320 232, 400 182 S 500 112, 520 70", t0=600, t1=2700, sun=1, hd=1),
-        dict(d="M370 296 C 392 232, 452 202, 482 152 S 515 102, 520 70", t0=900, t1=2800, sun=1, hd=1),
-    ]),
-    # Contacto: tu camino y el de Alejandra salen de lados opuestos y se encuentran en el sol
-    "contacto": dict(sx=280, sy=86, done=1900, lines=[
-        dict(d="M540 272 C 470 272, 436 206, 376 196 S 300 160, 280 86", t0=0, t1=3400, sun=1, hd=1),
-        dict(d="M20 272 C 90 272, 124 206, 184 196 S 260 160, 280 86", t0=0, t1=3400, cmp=1, sun=1),
+    # Sendero original (una sola ruta que la brújula recorre hasta el sol)
+    "jovenes": dict(sx=520, sy=70, done=1800, lines=[dict(d="M20 230 C 90 140, 180 270, 260 200 S 360 90, 430 140 S 500 110, 520 70", t0=0, t1=3600, cmp=1, sun=1)]),
+    "escuelas": dict(sx=520, sy=70, done=1800, lines=[dict(d="M20 260 C 140 260, 160 120, 250 140 S 380 260, 440 150 S 500 80, 520 70", t0=0, t1=3600, cmp=1, sun=1)]),
+    "contacto": dict(sx=520, sy=70, done=1800, lines=[dict(d="M20 250 C 120 250, 140 170, 230 175 S 330 240, 400 160 S 470 60, 520 70", t0=0, t1=3600, cmp=1, sun=1)]),
+    # Testimonios: varias brújulas suben, una tras otra; al alinearse se juntan en una y sale el sol
+    "testimonios": dict(sx=270, sy=92, done=3300, merge="2500,900", lines=[
+        dict(d="M90 290 C 98 250, 82 210, 90 170", t0=0, t1=1300, cm=0),
+        dict(d="M210 290 C 218 250, 202 210, 210 170", t0=380, t1=1680, cm=1),
+        dict(d="M330 290 C 338 250, 322 210, 330 170", t0=760, t1=2060, cm=2),
+        dict(d="M450 290 C 458 250, 442 210, 450 170", t0=1140, t1=2440, cm=3),
     ]),
 }
 
 def trail(v):
     t = TRAILS[v]; sx, sy = t["sx"], t["sy"]
-    masks, lines = [], []
+    masks, lines, cms = [], [], []
     for n, l in enumerate(t["lines"]):
         d = l["d"]; mid = f"tm{n}"
         masks.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse"><path class="mask" d="{d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask>')
         att = f'data-t0="{l["t0"]}" data-t1="{l["t1"]}"'
-        for k in ("cmp", "sun", "hd", "fade", "pause", "mx"):
+        for k in ("cmp", "sun", "hd", "fade", "pause", "mx", "cm"):
             if k in l: att += f' data-{k}="{l[k]}"'
         x0, y0 = d.split()[0][1:], d.split()[1]
         start = '' if v == "jovenes" and not l.get("cmp") else f'<circle class="start" cx="{x0}" cy="{y0}" r="7"/>'
         hd = '<circle class="hd" r="6"/>' if l.get("hd") else ''
         lines.append(f'<g class="ln" {att}><path class="path" d="{d}" mask="url(#{mid})"/>{start}{hd}</g>')
+        if "cm" in l: cms.append(f'<image class="tcm" data-ln="{n}" href="img/mapa-brujula-marino.svg" width="64" height="64" x="0" y="0"/>')
     tcl = f' data-tcl="{t["tcl"]}"' if "tcl" in t else ''
+    if "merge" in t: tcl += f' data-merge="{t["merge"]}"'
+    tc = "".join(cms) if cms else f'<image class="tc" href="img/mapa-brujula-marino.svg" width="108" height="108" x="{sx-54}" y="{sy-54}"/>'
     return f'''<div class="trail t-{v}" aria-hidden="true" data-sx="{sx}" data-sy="{sy}" data-done="{t["done"]}"{tcl}>
 <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid meet"><defs>{"".join(masks)}</defs>
 <g class="tsun2"><circle class="glow" cx="{sx}" cy="{sy}" r="84"/><circle cx="{sx}" cy="{sy}" r="64"/></g>
 {"".join(lines)}
-<image class="tc" href="img/mapa-brujula-marino.svg" width="108" height="108" x="{sx-54}" y="{sy-54}"/></svg></div>'''
+{tc}</svg></div>'''
 
 def ph(eb, h1, p, v):
     if v == "alejandra":

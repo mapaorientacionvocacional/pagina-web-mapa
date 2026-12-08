@@ -339,7 +339,8 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 @media(prefers-reduced-motion:reduce){.rise,.venn2 .el,.venn2 .lb{opacity:1;transform:none}.u::after{display:none}}
 /* Revisión 1b */
 .rw2{position:relative;margin-top:34px}
-.trail .tc{transform-box:fill-box;transform-origin:center}
+.trail .tc,.trail .tcm{transform-box:fill-box;transform-origin:center}
+.trail .tcm{transition:opacity .4s}
 .dnote{margin-top:36px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:760px;padding:22px 26px;border-left:4px solid var(--a);background:rgba(255,255,255,.06);border-radius:0 16px 16px 0}
 .dark+.ctaw{padding-top:clamp(56px,7vw,96px)}
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -452,11 +453,11 @@ footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
 .ph-sol{position:relative;overflow:hidden}
 .ph-sol .w{grid-template-columns:minmax(0,1fr);position:relative;z-index:1;padding-top:80px;padding-bottom:80px}
 .psun{position:absolute;inset:0;pointer-events:none}
-.psun i{position:absolute;right:12%;bottom:-250px;width:380px;height:380px;border-radius:50%;background:var(--a);box-shadow:0 0 0 28px rgba(255,184,28,.22);opacity:0;animation:psun 2.6s cubic-bezier(.2,.7,.2,1) .3s both,pglow 5s ease-in-out 3s infinite}
+.psun i{position:absolute;right:12%;bottom:-290px;width:380px;height:380px;border-radius:50%;background:var(--a);box-shadow:0 0 0 28px rgba(255,184,28,.22);opacity:0;animation:psun 2.6s cubic-bezier(.2,.7,.2,1) .3s both,pglow 5s ease-in-out 3s infinite}
 @keyframes psun{from{opacity:0;transform:translateY(200px)}to{opacity:1;transform:none}}
 @keyframes pglow{0%,100%{box-shadow:0 0 0 28px rgba(255,184,28,.22)}50%{box-shadow:0 0 0 28px rgba(255,184,28,.1)}}
-@media(max-width:900px){.psun i{width:260px;height:260px;bottom:-130px;right:6%}}
-@media(max-width:600px){.psun i{width:180px;height:180px;bottom:-90px;right:-20px;box-shadow:0 0 0 18px rgba(255,184,28,.22)}.ph-sol .w{padding-top:48px;padding-bottom:110px}}
+@media(max-width:900px){.psun i{width:260px;height:260px;bottom:-160px;right:6%}}
+@media(max-width:600px){.psun i{width:180px;height:180px;bottom:-112px;right:-20px;box-shadow:0 0 0 18px rgba(255,184,28,.22)}.ph-sol .w{padding-top:48px;padding-bottom:110px}}
 @media(prefers-reduced-motion:reduce){.psun i{animation:none;opacity:1}.trail.tcl .tc{opacity:1;transform:none}}
 /* Sobre Alejandra: el nombre en un solo renglón, protagonista */
 .ph-sol h1{white-space:nowrap;font-size:min(74px,calc((100vw - 48px)/17));letter-spacing:-.02em}
