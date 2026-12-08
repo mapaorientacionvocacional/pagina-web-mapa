@@ -486,3 +486,9 @@ footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
   .wa-fab{width:46px;height:46px;left:12px;bottom:12px}
 }
 #errores .lead{margin-top:14px}
+/* Celular (ronda 2) */
+.faq summary::-webkit-details-marker{display:none}
+.faq summary{align-items:flex-start}
+.art2.wait .brw,.art2.wait .orbit,.art2.wait .planet,.art2.wait .ring .r1,.art2.wait .ring .r2{animation-play-state:paused}
+@media(max-width:900px){.ph .trail{margin-right:30px}}
+@media(max-width:600px){.hero .eb{font-size:12px;letter-spacing:.05em;white-space:nowrap}.art2{margin-top:36px}}

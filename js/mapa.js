@@ -83,7 +83,11 @@ if(wave){
     let hit=-1;xs.forEach((x,i)=>{if(px<x-.5&&p.x>=x-.5)hit=i});if(hit>=0)lite(hit);px=p.x;
     halo.setAttribute('r',(14+4*Math.sin(t/260)).toFixed(1));
     requestAnimationFrame(frame)}
-  function go(){if(!layout()){on=false;return}
+  // En celular no hay sendero: los números se encienden y apagan del 1 al 6, en orden
+  let cyc=null;
+  function cycle(){if(cyc||reduce)return;let i=0;const step=()=>{lite(i);i=(i+1)%lis.length;cyc=setTimeout(step,i===0?1600:750)};step()}
+  function go(){if(!layout()){on=false;cycle();return}
+    clearTimeout(cyc);cyc=null;
     if(reduce){wm.style.strokeDashoffset=0;at(wp.getPointAtLength(L));return}
     if(!on){on=true;start=null;el=0;requestAnimationFrame(frame)}}
   new IntersectionObserver(es=>{if(es[0].isIntersecting)go()},{threshold:.3}).observe(rw);
@@ -156,3 +160,9 @@ if(matchMedia('(min-width:901px) and (pointer:fine)').matches){
 {const a=document.createElement('a');a.className='wa-fab';a.href='https://wa.me/523331902968?text='+encodeURIComponent('Hola Alejandra, me interesa saber más sobre MAPA.');a.rel='noopener';a.target='_blank';a.setAttribute('aria-label','Escríbele a Alejandra por WhatsApp');
 a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path class="f" d="M9.2 8.6c.3 2.6 2.3 4.9 5 5.4l1-1.2-1.6-.9-.8.7c-1-.4-1.8-1.2-2.2-2.2l.7-.8-.9-1.6z"/></svg><span>Escríbele a Alejandra</span>';
 document.body.appendChild(a)}
+
+// Inicio en celular: la brújula espera a estar en pantalla para empezar a girar
+{const a=document.querySelector('.art2');
+ if(a&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(max-width:900px)').matches){const r=a.getBoundingClientRect();
+  if(r.top+r.height*.4>innerHeight){a.classList.add('wait');
+   const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){a.classList.remove('wait');o.disconnect()}},{threshold:.45});o.observe(a)}}}
