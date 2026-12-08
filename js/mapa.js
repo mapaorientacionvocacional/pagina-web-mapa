@@ -17,7 +17,7 @@ document.querySelectorAll('.trail').forEach(tr=>{
   if(reduce){reveal(1);place(1);tr.classList.add('done');return}
   reveal(0);place(0);
   const T=3600,t0=performance.now()+200;
-  (function s(t){const k=Math.max(0,Math.min(1,(t-t0)/T)),e=ease(k);reveal(e);place(e);if(k<1)requestAnimationFrame(s);else tr.classList.add('done')})(t0);
+  (function s(t){const k=Math.max(0,Math.min(1,(t-t0)/T)),e=ease(k);reveal(e);place(e);if(k>.5)tr.classList.add('done');if(k<1)requestAnimationFrame(s)})(t0);
 });
 
 // Aparecer al entrar en pantalla (.rise flota de abajo hacia arriba, uno por uno)
