@@ -403,3 +403,4 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 .route2 .dot{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .3s ease}
 .trip-c .gets{margin-top:60px}
 .trip-c .route2 small{margin-bottom:6px}
+.who3+.ctaw{padding-top:clamp(48px,6vw,72px)}

@@ -176,7 +176,7 @@ faq = [("¿Es un test que me dice qué estudiar?", "No. Usamos pruebas como el O
        ("¿Y si me equivoco?", "Te puedes equivocar, y no pasa nada. Elegir carrera no es una decisión irremediable: es el primer tramo del camino. Lo que sí hace la diferencia es elegir con información y conociéndote."),
        ("¿Y si al final no me decido?", "El objetivo es que salgas con una carrera elegida y un plan de acción. Si todavía hay dudas, sales sabiendo exactamente qué explorar después, y la sesión individual sirve para afinarlo."),
        ("Me gusta todo, o no me gusta nada.", "Las dos tienen solución. El Modelo MAPA cruza lo que te gusta con lo que haces bien, lo que el mundo necesita y lo que te pueden pagar."),
-       ("Soy mamá o papá: ¿cómo participo?", "Acompañando sin decidir por tu hijo. Hay una sesión final con la familia donde te presenta su MAPA."),
+       ("Soy mamá o papá: ¿cómo participo?", "Acompañando sin decidir en su lugar. Hay una sesión final con la familia donde tu hija/o te presenta su MAPA."),
        ("¿Es en línea? ¿Puedo tomarlo desde mi ciudad?", "Sí. Estoy en Guadalajara, pero los talleres son en línea y están abiertos a jóvenes de cualquier lugar. Si vives en Guadalajara, la sesión individual puede ser presencial."),
        ("¿Cuánto cuesta y cuándo empieza el próximo grupo?", "Escríbeme y te mando fechas y costos actualizados. Los grupos son de máximo 8 personas.")]
 body = ph("Talleres", "Elige cómo quieres <em>viajar</em>", "Todos los talleres siguen el Modelo MAPA. Cambia la compañía y el ritmo.", 1)
