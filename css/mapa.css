@@ -361,3 +361,10 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 .trail.done .tsun2{opacity:1;transform:none}
 .trail.done .tsun2 .glow{animation:sunpulse 4s ease-in-out 1.4s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes sunpulse{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.1);opacity:.12}}
+/* Las órbitas giran con la brújula y se detienen con ella */
+.art2 .ring .r1,.art2 .ring .r2{transform-box:view-box;transform-origin:50% 50%}
+.art2 .ring .r1{animation:spinA 3.4s cubic-bezier(.2,.8,.2,1) .3s both}
+.art2 .ring .r2{animation:spinB 3.4s cubic-bezier(.2,.8,.2,1) .3s both}
+@keyframes spinA{from{transform:rotate(-240deg)}to{transform:rotate(0)}}
+@keyframes spinB{from{transform:rotate(300deg)}to{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.art2 .ring .r1,.art2 .ring .r2{animation:none}}
