@@ -43,7 +43,7 @@ FOOT = f'''</main>
 <div class="w cols">
   <div><img src="img/mapa-logo-blanco.svg" alt="MAPA"><div class="slog">MAPA · Un viaje hacia ti</div><p style="opacity:.85;margin-top:6px">Orientación vocacional con el Modelo MAPA. Desde Guadalajara, en línea para jóvenes de cualquier lugar.</p></div>
   <div><h3>El viaje</h3><ul><li><a href="modelo-mapa.html">Modelo MAPA</a></li><li><a href="talleres.html">Jóvenes</a></li><li><a href="escuelas.html">Escuelas</a></li><li><a href="sobre-alejandra.html">Sobre Alejandra</a></li><li><a href="testimonios.html">Testimonios</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
-  <div class="fc"><h3>Platiquemos</h3><ul>
+  <div class="fc"><h3>Contacto</h3><ul>
     <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></i><div><small>Correo electrónico</small><a href="mailto:mapaorientacionvocacional@gmail.com">mapaorientacionvocacional@gmail.com</a></div></li>
     <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" class="f"/></svg></i><div><small>Instagram</small><a href="https://www.instagram.com/mapaorientacionvocacional/" rel="noopener">@mapaorientacionvocacional</a></div></li>
     <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.3 2.6 2.3 4.9 5 5.4l1-1.2-1.6-.9-.8.7c-1-.4-1.8-1.2-2.2-2.2l.7-.8-.9-1.6z" class="f"/></svg></i><div><small>WhatsApp</small><a href="https://wa.me/523331902968" rel="noopener">33 3190 2968</a></div></li>
