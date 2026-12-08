@@ -272,7 +272,7 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 .art2{position:relative;width:min(100%,480px);aspect-ratio:1;justify-self:center}
 .art2 .disc{position:absolute;inset:8%;border-radius:50%;background:var(--ar)}
 .art2 svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.art2 .ring circle{fill:none;stroke:var(--ga);stroke-width:1.1;stroke-dasharray:0 6.2;stroke-linecap:round}
+.art2 .ring circle{fill:none;stroke:var(--ga);stroke-width:1.1;stroke-dasharray:0 2;stroke-linecap:round}
 .art2 .brw{position:absolute;left:21%;top:21%;width:58%;animation:seek 3.4s cubic-bezier(.25,.9,.3,1.25) .3s both,check 9s ease-in-out 5s infinite}
 .art2 .orbit{position:absolute;inset:0;animation:orbit 3.4s cubic-bezier(.2,.8,.2,1) .3s both}
 .art2 .planet{position:absolute;left:50%;top:0;width:11%;aspect-ratio:1;border-radius:50%;background:var(--a);transform:translate(-50%,-50%);animation:glow3 5s ease-in-out 3.8s infinite}
