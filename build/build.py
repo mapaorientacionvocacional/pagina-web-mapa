@@ -57,23 +57,63 @@ FOOT = f'''</main>
 </html>
 '''
 
-# Sendero animado para la cabecera de cada página interna (varía la forma)
-TRAILS = [
-    "M20 250 C 120 250, 140 170, 230 175 S 330 240, 400 160 S 470 60, 520 70",
-    "M20 230 C 90 140, 180 270, 260 200 S 360 90, 430 140 S 500 110, 520 70",
-    "M20 260 C 140 260, 160 120, 250 140 S 380 260, 440 150 S 500 80, 520 70",
-]
+# Sendero animado para la cabecera de cada página interna: cada página cuenta su propia historia
+# Cada línea: d, inicio y fin (ms), opciones: cmp (la brújula la recorre), sun (termina en el sol),
+# max (fracción que se dibuja), hd (punto que avanza), fade (ms en que se desvanece), pause "x,y,ms" (la brújula duda)
+TRAILS = {
+    # Jóvenes: el camino se abre en tres; la brújula duda, elige uno y llega al sol
+    "jovenes": dict(sx=520, sy=70, done=3000, lines=[
+        dict(d="M200 205 C 240 150, 262 112, 310 86 S 372 50, 420 44", t0=1650, t1=2550, mx=.62, fade=2700),
+        dict(d="M200 205 C 250 236, 300 262, 362 262 S 440 246, 490 270", t0=1650, t1=2550, mx=.6, fade=2700),
+        dict(d="M20 250 C 90 250, 130 215, 200 205 S 318 196, 372 150 S 470 70, 520 70", t0=0, t1=4400, cmp=1, sun=1, pause="200,205,1100"),
+    ]),
+    # Escuelas: varios alumnos salen de puntos distintos, se juntan y llegan juntos al sol
+    "escuelas": dict(sx=520, sy=70, done=2700, lines=[
+        dict(d="M20 40 C 120 40, 200 120, 290 168", t0=0, t1=1800),
+        dict(d="M20 282 C 130 282, 210 220, 290 168", t0=150, t1=1850),
+        dict(d="M150 296 C 190 250, 240 200, 290 168", t0=300, t1=1800),
+        dict(d="M20 160 C 120 160, 210 172, 290 168 S 430 110, 520 70", t0=0, t1=3900, cmp=1, sun=1, pause="290,168,450"),
+    ]),
+    # Testimonios: cuatro caminos distintos, cada uno con su punto, llegan al mismo sol
+    "testimonios": dict(sx=520, sy=70, done=2300, tcl=2900, lines=[
+        dict(d="M20 110 C 150 50, 300 150, 520 70", t0=0, t1=2200, sun=1, hd=1),
+        dict(d="M20 262 C 140 242, 250 142, 380 132 S 480 92, 520 70", t0=300, t1=2500, sun=1, hd=1),
+        dict(d="M170 296 C 220 232, 320 232, 400 182 S 500 112, 520 70", t0=600, t1=2700, sun=1, hd=1),
+        dict(d="M370 296 C 392 232, 452 202, 482 152 S 515 102, 520 70", t0=900, t1=2800, sun=1, hd=1),
+    ]),
+    # Contacto: tu camino y el de Alejandra salen de lados opuestos y se encuentran en el sol
+    "contacto": dict(sx=280, sy=86, done=1900, lines=[
+        dict(d="M540 272 C 470 272, 436 206, 376 196 S 300 160, 280 86", t0=0, t1=3400, sun=1, hd=1),
+        dict(d="M20 272 C 90 272, 124 206, 184 196 S 260 160, 280 86", t0=0, t1=3400, cmp=1, sun=1),
+    ]),
+}
 
-def trail(i=0):
-    d = TRAILS[i % len(TRAILS)]
-    return f'''<div class="trail" aria-hidden="true">
-<svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid meet"><defs><mask id="tm"><path class="mask" d="{d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>
-<g class="tsun2"><circle class="glow" cx="520" cy="70" r="84"/><circle cx="520" cy="70" r="64"/></g>
-<path class="path" d="{d}" mask="url(#tm)"/><circle class="start" cx="20" cy="{d.split()[1]}" r="7"/>
-<image class="tc" href="img/mapa-brujula-marino.svg" width="108" height="108" x="466" y="16"/></svg></div>'''
+def trail(v):
+    t = TRAILS[v]; sx, sy = t["sx"], t["sy"]
+    masks, lines = [], []
+    for n, l in enumerate(t["lines"]):
+        d = l["d"]; mid = f"tm{n}"
+        masks.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse"><path class="mask" d="{d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask>')
+        att = f'data-t0="{l["t0"]}" data-t1="{l["t1"]}"'
+        for k in ("cmp", "sun", "hd", "fade", "pause", "mx"):
+            if k in l: att += f' data-{k}="{l[k]}"'
+        x0, y0 = d.split()[0][1:], d.split()[1]
+        start = '' if v == "jovenes" and not l.get("cmp") else f'<circle class="start" cx="{x0}" cy="{y0}" r="7"/>'
+        hd = '<circle class="hd" r="6"/>' if l.get("hd") else ''
+        lines.append(f'<g class="ln" {att}><path class="path" d="{d}" mask="url(#{mid})"/>{start}{hd}</g>')
+    tcl = f' data-tcl="{t["tcl"]}"' if "tcl" in t else ''
+    return f'''<div class="trail t-{v}" aria-hidden="true" data-sx="{sx}" data-sy="{sy}" data-done="{t["done"]}"{tcl}>
+<svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid meet"><defs>{"".join(masks)}</defs>
+<g class="tsun2"><circle class="glow" cx="{sx}" cy="{sy}" r="84"/><circle cx="{sx}" cy="{sy}" r="64"/></g>
+{"".join(lines)}
+<image class="tc" href="img/mapa-brujula-marino.svg" width="108" height="108" x="{sx-54}" y="{sy-54}"/></svg></div>'''
 
-def ph(eb, h1, p, i=0):
-    return f'''<section class="ph"><div class="w"><div><div class="eb">{eb}</div><h1>{h1}</h1><p>{p}</p></div>{trail(i)}</div></section>
+def ph(eb, h1, p, v):
+    if v == "alejandra":
+        # Sin sendero: el nombre es el protagonista y el sol sale detrás del título
+        return f'''<section class="ph ph-sol"><div class="psun" aria-hidden="true"><i></i></div><div class="w"><div><div class="eb">{eb}</div><h1>{h1}</h1><p>{p}</p></div></div></section>
+'''
+    return f'''<section class="ph"><div class="w"><div><div class="eb">{eb}</div><h1>{h1}</h1><p>{p}</p></div>{trail(v)}</div></section>
 '''
 
 def cta(h, p, btn="Escríbeme", href=WA):
@@ -90,8 +130,8 @@ venn = '''<div class="venn venn2 venn3" aria-label="Diagrama del Modelo MAPA: cu
 <defs><clipPath id="vc-t"><circle cx="200" cy="120" r="110"/></clipPath><clipPath id="vc-r"><circle cx="280" cy="200" r="110"/></clipPath><clipPath id="vc-b"><circle cx="200" cy="280" r="110"/></clipPath><clipPath id="vc-l"><circle cx="120" cy="200" r="110"/></clipPath></defs>
 <circle class="el" style="transition-delay:1.2s" cx="200" cy="120" r="110" fill="#009FE3"/>
 <circle class="el" style="transition-delay:2.0s" cx="280" cy="200" r="110" fill="#2E2E80"/>
-<circle class="el" style="transition-delay:2.8s" cx="200" cy="280" r="110" fill="#009FE3"/>
-<circle class="el" style="transition-delay:3.6s" cx="120" cy="200" r="110" fill="#2E2E80"/>
+<circle class="el" style="transition-delay:2.8s" cx="120" cy="200" r="110" fill="#2E2E80"/>
+<circle class="el" style="transition-delay:3.6s" cx="200" cy="280" r="110" fill="#009FE3"/>
 <g class="el" style="transition-delay:4.8s" clip-path="url(#vc-t)"><circle cx="280" cy="200" r="110" fill="#0079B3"/></g>
 <g class="el" style="transition-delay:5.0s" clip-path="url(#vc-r)"><circle cx="200" cy="280" r="110" fill="#0079B3"/></g>
 <g class="el" style="transition-delay:5.2s" clip-path="url(#vc-b)"><circle cx="120" cy="200" r="110" fill="#0079B3"/></g>
@@ -102,8 +142,8 @@ venn = '''<div class="venn venn2 venn3" aria-label="Diagrama del Modelo MAPA: cu
 <g font-family="Montserrat,sans-serif" font-weight="800" fill="#fff" text-anchor="middle" font-size="14">
 <text class="lb" style="transition-delay:1.6s" x="200" y="58">Habilidades</text>
 <text class="lb" style="transition-delay:2.4s" x="334" y="205" font-size="13">Preferencias</text>
-<text class="lb" style="transition-delay:3.2s" x="200" y="352">Trascendencia</text>
-<text class="lb" style="transition-delay:4.0s" x="66" y="205">Sustento</text>
+<text class="lb" style="transition-delay:4.0s" x="200" y="352">Trascendencia</text>
+<text class="lb" style="transition-delay:3.2s" x="66" y="205">Sustento</text>
 <text class="lb" style="transition-delay:.4s" x="200" y="198" font-size="16" fill="#2E2E80">Tú</text></g>
 <g font-family="DM Sans,sans-serif" font-weight="700" fill="#fff" text-anchor="middle" font-size="12">
 <text class="lb" style="transition-delay:.4s" x="200" y="214" fill="#2E2E80">tu carrera</text>
@@ -173,7 +213,7 @@ faq = [("¿Es un test que me dice qué estudiar?", "No. Usamos pruebas como el O
        ("Soy mamá o papá: ¿cómo participo?", "Acompañando sin decidir en su lugar. Hay una sesión final con la familia donde tu hija/o te presenta su MAPA."),
        ("¿Es en línea? ¿Puedo tomarlo desde mi ciudad?", "Sí. Estoy en Guadalajara, pero los talleres son en línea y están abiertos a jóvenes de cualquier lugar. Si vives en Guadalajara, la sesión individual puede ser presencial."),
        ("¿Cuánto cuesta y cuándo empieza el próximo grupo?", "Escríbeme y te mando fechas y costos actualizados. Los grupos son de máximo 8 personas.")]
-body = ph("Para jóvenes", "Elige cómo quieres <em>viajar</em>", "Todos los talleres siguen el Modelo MAPA. Cambia la compañía y el ritmo.", 1)
+body = ph("Para jóvenes", "Elige cómo quieres <em>viajar</em>", "Todos los talleres siguen el Modelo MAPA. Cambia la compañía y el ritmo.", "jovenes")
 body += '<section class="w sec"><div class="grid3" style="margin-top:0">'
 for t, k, d, items, top in plans:
     body += f'<div class="box plan"><div>{"<span class=\"tag\">" + k + "</span>" if top else "<div class=\"k\">" + k + "</div>"}</div><h3 style="font-size:24px">{t}</h3><p>{d}</p><ul class="chk">' + "".join(f"<li>{x}</li>" for x in items) + f'</ul><a class="{"btn" if top else "btn2"}" href="contacto.html">Pide informes</a></div>'
@@ -190,7 +230,7 @@ body += cta("¿Qué taller va contigo?", "Cuéntame en qué punto del camino est
 page("talleres.html", "Jóvenes · MAPA", "Talleres de orientación vocacional MAPA: grupal en línea, individual y autodidáctico con acompañamiento.", body)
 
 # ---------------- ESCUELAS ----------------
-body = ph("Para escuelas", "Orientación vocacional con <em>método</em> para tus alumnos", "Dale a tus alumnos un método probado para elegir carrera con claridad, adaptable a tu calendario escolar.", 2)
+body = ph("Para escuelas", "Orientación vocacional con <em>método</em> para tus alumnos", "Dale a tus alumnos un método probado para elegir carrera con claridad, adaptable a tu calendario escolar.", "escuelas")
 body += '<section class="w sec"><div class="eb">Lo que ofrecemos</div><h2 style="margin:10px 0 8px">Dos talleres para tu comunidad escolar</h2><div class="grid2">'
 body += '<div class="box plan"><div class="k">Para alumnos</div><h3 style="font-size:24px">Taller para jóvenes preuniversitarios</h3><p>El viaje MAPA para tus grupos de preparatoria: cada alumno descubre lo que hace bien, lo que le mueve y hacia dónde quiere ir, y sale con su carrera elegida y un plan de acción.</p><a class="btn" href="contacto.html?soy=escuela">Pide informes</a></div>'
 body += '<div class="box plan"><div class="k">Para mamás y papás</div><h3 style="font-size:24px">Taller para padres</h3><p>Herramientas para acompañar a sus hijas e hijos en la elección de carrera: cómo escuchar, cómo apoyar y cómo no decidir en su lugar.</p><a class="btn2" href="contacto.html?soy=escuela">Pide informes</a></div>'
@@ -213,8 +253,8 @@ form_items = ["Licenciatura en Relaciones Industriales, Ibero Torreón", "Maestr
 exp_items = ["16 años como ejecutiva de Recursos Humanos en la industria trasnacional (textil y automotriz)", "15 años como consultora en desarrollo organizacional en organizaciones industriales, educativas y gubernamentales",
              "Profesora de cátedra en el Tec de Monterrey, la Ibero y el ITESO", "25 años estudiando y practicando metodologías de aprendizaje participativo",
              "Coach de líderes y equipos de trabajo, y coach de orientación vocacional", "Autora del libro académico “Comunidades de aprendizaje” y coautora de “Somos otras”"]
-name = '<span class="mapa-name" aria-label="María Alejandra Padilla Arizpe">' + "".join(f'<span class="wd" aria-hidden="true"><span class="ini {c}">{i}</span><span class="rest">{r}</span></span>' for i, r, c in [("M","aría","ci"),("A","lejandra","ci"),("P","adilla","ma"),("A","rizpe","ma")]) + '</span>'
-body = ph("Quién te acompaña", name, "Fundadora y coach vocacional de MAPA. Mi vocación es enseñar.", 0)
+name = '<span class="mapa-name" aria-label="María Alejandra Padilla Arizpe">' + "".join(f'<span class="wd" aria-hidden="true"><span class="ini {c}">{i}</span><span class="rest">{r}</span></span>' for i, r, c in [("M","aría","ci"),("A","lejandra","ci"),("P","adilla","ci"),("A","rizpe","ci")]) + '</span>'
+body = ph("Quién te acompaña", name, "Fundadora y coach vocacional de MAPA. Mi vocación es enseñar.", "alejandra")
 body += '<section class="w sec about"><div class="photo"><img src="img/alejandra-conferencia.jpg" alt="Alejandra Padilla en una conferencia en el Tec de Monterrey"></div><div class="story"><div class="eb">Mi historia</div><h2 style="margin:10px 0 18px">35 años viendo crecer a las personas</h2>'
 body += '<p>Durante 35 años mi trabajo ha sido ver crecer a las personas. Fui ejecutiva de Recursos Humanos en empresas trasnacionales, luego consultora en desarrollo organizacional y profesora en el Tec de Monterrey, la Ibero y el ITESO. En todo ese tiempo vi a muchos profesionistas talentosos que nunca se preguntaron si estaban en el lugar correcto.</p>'
 body += '<p>Al igual que un jardinero que cultiva sus plantas desde la semilla, mi objetivo siempre ha sido detectar talentos y nutrirlos para que florezcan en su máximo potencial.</p>'
@@ -233,7 +273,7 @@ tests = [("Emilio", "17 años", "Guadalajara", "Yo recomiendo este taller porque
          ("Paula", "17 años", "Guadalajara", "Yo recomiendo este taller de orientación vocacional para las personas que buscan una guía y la receta para lograr su meta ideal, para encontrar reflejadas sus habilidades y preferencias en su futuro, en la carrera que elijan."),
          ("Yvette", "17 años", "Torreón", "Me gustaron los invitados a hablar al taller, al igual que las lecturas y videos que nos enseñaron. Lo que más me gustó fue que es un proceso didáctico y logré decidir en qué voy a estudiar."),
          ("Mariana", "18 años", "Torreón", "Yo recomiendo este taller porque en lo personal me ayudó a abrir los ojos, pero hacia dentro de mí, a saber identificar en qué soy realmente buena y qué puedo lograr. Todas mis expectativas se cumplieron y estoy muy contenta, ya que estoy más segura de a dónde quiero ir y el camino que necesito tomar para llegar.")]
-body = ph("Voces del camino", "Lo que dicen quienes ya hicieron el <em>viaje</em>", "Jóvenes que ya eligieron su rumbo y te cuentan cómo les fue.", 1)
+body = ph("Voces del camino", "Lo que dicen quienes ya hicieron el <em>viaje</em>", "Jóvenes que ya eligieron su rumbo y te cuentan cómo les fue.", "testimonios")
 body += '<section class="w sec"><div class="grid2" style="margin-top:0">'
 body += "".join(f'<figure class="t rise"><div class="qm">“</div><p class="tq">{q}</p><figcaption class="wh"><div class="av">{n[0]}</div><div><b>{n}, {a}</b><small>{c}</small></div></figcaption></figure>' for n, a, c, q in tests)
 body += '</div></section>'
@@ -241,7 +281,7 @@ body += cta("¿Ya hiciste el viaje?", "Nos encantaría leer cómo te fue. Y si a
 page("testimonios.html", "Testimonios · MAPA", "Testimonios de jóvenes que eligieron carrera con el taller de orientación vocacional MAPA.", body)
 
 # ---------------- CONTACTO ----------------
-body = ph("Contacto", "Platiquemos sobre tu <em>camino</em>", "Cuéntanos en qué punto del camino estás. Alejandra te escribe pronto.", 0)
+body = ph("Contacto", "Platiquemos sobre tu <em>camino</em>", "Cuéntanos en qué punto del camino estás. Alejandra te escribe pronto.", "contacto")
 body += f'''<section class="w sec two"><div><div class="eb">Escríbenos</div><h2 style="margin:10px 0 14px">La forma más rápida es WhatsApp</h2>
 <p>Te contestamos con las fechas del próximo grupo y la opción que mejor te queda.</p>
 <div class="chan"><a href="{WA}" rel="noopener"><span class="i">W</span><div><b>Escríbele a Alejandra</b><span>WhatsApp 33 3190 2968</span></div></a>

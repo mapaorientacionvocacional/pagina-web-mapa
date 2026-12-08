@@ -7,21 +7,37 @@ document.querySelectorAll('.menu').forEach(b=>{const l=document.getElementById(b
   b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
   l.addEventListener('click',e=>{if(e.target.closest('a')){l.classList.remove('open');b.setAttribute('aria-expanded',false)}})});
 
-// Sendero de las páginas internas: la línea punteada se dibuja y la brújula la recorre hasta orientarse
+// Sendero de las páginas internas: cada página tiene su propia historia (ver TRAILS en build.py)
 document.querySelectorAll('.trail').forEach(tr=>{
-  const svg=tr.querySelector('svg'),path=svg.querySelector('.path'),mask=svg.querySelector('.mask'),tc=svg.querySelector('.tc'),L=path.getTotalLength();
-  const G=60; // los puntos se detienen antes de la brújula para que no se vean dentro de ella
-  const place=(k)=>{const p=path.getPointAtLength(L*k);tc.setAttribute('x',(p.x-54).toFixed(1));tc.setAttribute('y',(p.y-54).toFixed(1));tc.style.transform='rotate('+(-540*(1-k)).toFixed(1)+'deg)'};
-  mask.style.strokeDasharray=L;
-  // El último punto queda a un espacio (13) del círculo del sol (radio 64), igual que entre puntos
-  const SP=13,end=path.getPointAtLength(L);let sT=L;
-  while(sT>0){const q=path.getPointAtLength(sT);if(Math.hypot(q.x-end.x,q.y-end.y)>=64+SP+1.5)break;sT-=.5}
-  path.style.strokeDasharray='1 '+(SP-1);path.style.strokeDashoffset=((SP-sT%SP)%SP).toFixed(2);
-  const reveal=(k)=>{mask.style.strokeDashoffset=L-Math.min(sT+.8,Math.max(0,L*k-G))};
-  if(reduce){reveal(1);place(1);tr.classList.add('done');return}
-  reveal(0);place(0);
-  const T=3600,t0=performance.now()+200;
-  (function s(t){const k=Math.max(0,Math.min(1,(t-t0)/T)),e=ease(k);reveal(e);place(e);if(k>.5)tr.classList.add('done');if(k<1)requestAnimationFrame(s)})(t0);
+  const svg=tr.querySelector('svg'),tc=svg.querySelector('.tc'),o=tr.dataset,sx=+o.sx,sy=+o.sy,SP=13;
+  const cl=k=>Math.min(1,Math.max(0,k)),eio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  const ls=[...svg.querySelectorAll('.ln')].map(g=>{
+    const d=g.dataset,path=g.querySelector('.path'),mask=svg.querySelector(path.getAttribute('mask').slice(4,-1)+' .mask'),hd=g.querySelector('.hd'),L=path.getTotalLength(),E=L*(+d.mx||1);
+    // El último punto queda a un espacio (13) del círculo del sol (radio 64), igual que entre puntos
+    let sT=E;if(d.sun)while(sT>0){const q=path.getPointAtLength(sT);if(Math.hypot(q.x-sx,q.y-sy)>=64+SP+1.5)break;sT-=.5}
+    mask.style.strokeDasharray=L;path.style.strokeDasharray='1 '+(SP-1);path.style.strokeDashoffset=((SP-sT%SP)%SP).toFixed(2);
+    let pf=0,pm=0;
+    if(d.pause){const[px,py,ms]=d.pause.split(',').map(Number);let b=1e9;for(let s=0;s<=E;s+=1){const q=path.getPointAtLength(s),h=Math.hypot(q.x-px,q.y-py);if(h<b){b=h;pf=s/E}}pm=ms}
+    return{g,path,mask,hd,L,E,sT,t0:+d.t0,t1:+d.t1,cmp:!!d.cmp,fade:d.fade?+d.fade:0,pf,pm,G:d.cmp?60:(hd?9:0)};
+  });
+  const cm=ls.find(l=>l.cmp);if(!cm)tr.classList.add('tcl');
+  // Avance de cada línea; si la brújula duda (pause), se detiene y mira a un lado y a otro
+  const prog=(l,t)=>{const T=l.t1-l.t0,u=t-l.t0;if(!l.pm)return[ease(cl(u/T)),0];
+    const Tm=T-l.pm,T1=Tm*l.pf,T2=Tm-T1;
+    if(u<T1)return[l.pf*eio(cl(u/T1)),0];
+    if(u<T1+l.pm){const w=(u-T1)/l.pm;return[l.pf,38*Math.sin(3*Math.PI*w)*Math.sin(Math.PI*w)]}
+    return[l.pf+(1-l.pf)*ease(cl((u-T1-l.pm)/T2)),0]};
+  const draw=t=>{ls.forEach(l=>{const[p,w]=prog(l,t),dist=l.E*p;
+      l.mask.style.strokeDashoffset=l.L-Math.min(l.sT+.8,Math.max(0,dist-l.G));
+      if(l.hd){const q=l.path.getPointAtLength(dist);l.hd.setAttribute('cx',q.x.toFixed(1));l.hd.setAttribute('cy',q.y.toFixed(1));l.hd.classList.toggle('off',dist>=l.sT||u0(l,t))}
+      if(l.cmp){const q=l.path.getPointAtLength(dist);tc.setAttribute('x',(q.x-54).toFixed(1));tc.setAttribute('y',(q.y-54).toFixed(1));tc.style.transform='rotate('+(-540*(1-p)+w).toFixed(1)+'deg)'}
+      if(l.fade&&t>=l.fade)l.g.classList.add('fd')});
+    if(t>=+o.done)tr.classList.add('done');if(o.tcl&&t>=+o.tcl)tr.classList.add('arr')};
+  const u0=(l,t)=>t<l.t0;
+  const END=Math.max(...ls.map(l=>l.t1),+o.done,+(o.tcl||0))+50;
+  if(reduce){draw(END);return}
+  draw(0);const t0=performance.now()+200;
+  (function s(t){const e=Math.max(0,t-t0);draw(e);if(e<END)requestAnimationFrame(s)})(t0);
 });
 
 // Aparecer al entrar en pantalla (.rise flota de abajo hacia arriba, uno por uno)
