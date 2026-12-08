@@ -79,7 +79,7 @@ def ph(eb, h1, p, i=0):
 def cta(h, p, btn="Escríbeme", href=WA):
     return f'''<div class="ctaw"><section class="cta"><div class="csun" aria-hidden="true"></div>
 <div><h2>{h}</h2><p>{p}</p></div>
-<div class="acts"><a class="btn bm" href="{href}" rel="noopener">{btn}</a><div class="sigc"><b>Alejandra Padilla</b><a href="{WA}" rel="noopener">WhatsApp 33 3190 2968</a><br><a href="mailto:{MAIL}">{MAIL}</a></div></div></section></div>
+<div class="acts"><a class="btn bm" href="{href}" rel="noopener">{btn}</a><div class="sigc"><b>Alejandra Padilla</b><a href="{WA}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path class="f" d="M9.2 8.6c.3 2.6 2.3 4.9 5 5.4l1-1.2-1.6-.9-.8.7c-1-.4-1.8-1.2-2.2-2.2l.7-.8-.9-1.6z"/></svg>33 3190 2968</a><a href="mailto:{MAIL}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>{MAIL}</a></div></div></section></div>
 '''
 
 def page(fn, title, desc, body, cur=None):
