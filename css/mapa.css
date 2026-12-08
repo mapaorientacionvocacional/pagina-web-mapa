@@ -414,3 +414,11 @@ footer .fc i svg .f{fill:var(--c);stroke:none}
 footer .fc small{display:block;font-size:13px;opacity:.65;margin-bottom:1px}
 footer .fc a,footer .fc span{font-size:16px;opacity:1}
 footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
+/* WhatsApp siempre a la mano */
+.wa-fab{position:fixed;left:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--m);border:2px solid #fff;box-shadow:0 8px 22px -6px rgba(46,46,128,.55);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .2s ease}
+.wa-fab:hover{transform:translateY(-2px)}
+.wa-fab svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wa-fab svg .f{fill:#fff;stroke:none}
+.wa-fab span{position:absolute;left:68px;white-space:nowrap;background:var(--m);color:#fff;font:600 14px 'DM Sans',sans-serif;padding:8px 14px;border-radius:999px;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.wa-fab:hover span,.wa-fab:focus-visible span{opacity:1;transform:none}
+@media(max-width:600px){.wa-fab{left:14px;bottom:14px;width:52px;height:52px}}

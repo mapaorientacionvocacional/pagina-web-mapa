@@ -125,3 +125,7 @@ if(matchMedia('(min-width:901px) and (pointer:fine)').matches){
   k.addEventListener('pointerup',()=>{dy=null;bar.classList.remove('drag')});
   bar.addEventListener('pointerdown',e=>{if(e.target!==bar)return;dy=S/2;toY(e.clientY);dy=null});
 }
+// Botón permanente de WhatsApp (esquina inferior izquierda)
+{const a=document.createElement('a');a.className='wa-fab';a.href='https://wa.me/523331902968?text='+encodeURIComponent('Hola Alejandra, me interesa saber más sobre MAPA.');a.rel='noopener';a.target='_blank';a.setAttribute('aria-label','Escríbele a Alejandra por WhatsApp');
+a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path class="f" d="M9.2 8.6c.3 2.6 2.3 4.9 5 5.4l1-1.2-1.6-.9-.8.7c-1-.4-1.8-1.2-2.2-2.2l.7-.8-.9-1.6z"/></svg><span>Escríbele a Alejandra</span>';
+document.body.appendChild(a)}
