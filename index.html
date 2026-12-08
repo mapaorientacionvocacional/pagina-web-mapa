@@ -3,296 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAPA Orientación Vocacional</title>
-<meta name="description" content="MAPA: orientación vocacional para jóvenes. Descubre qué estudiar con un proceso acompañado.">
+<title>MAPA · Orientación vocacional</title>
+<meta name="description" content="MAPA es un viaje de seis semanas para que los jóvenes elijan carrera con claridad: sus habilidades, lo que les gusta, lo que el mundo necesita y aquello por lo que les pueden pagar. Con Alejandra Padilla.">
+<link rel="icon" href="img/mapa-icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday y cercano: jóvenes y sus familias, tono cálido pero serio
-   IDEA un mapa de ruta ilustrado: la carrera como destino, el proceso como camino con paradas
-   PICTURE un paisaje-mapa con camino punteado, paradas numeradas por color y banderas de destino
-   COLOUR blanco + azul cobalto dominante, amarillo sol de apoyo, coral como acento
-   TYPE Sora para títulos, Nunito Sans para texto
-   LAYOUT laptop: título arriba a lo ancho y mapa grande debajo; teléfono: título, mapa, botones */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1530);
---ink:light-dark(#121a33,#eef1fb);
---soft:light-dark(#4a5373,#b9c1dc);
---cob:light-dark(#2340c8,#4e6bf0);
---cobd:light-dark(#1a2f94,#1d2c75);
---sun:#ffcf3f;
---cor:light-dark(#ef5a3c,#ff7a5c);
---panel:light-dark(#f2f4fd,#16214a);
---line:light-dark(#d9def3,#2a3870);
---land:light-dark(#dfe6ff,#1a2758);
---land2:light-dark(#c7d2ff,#22337a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walk{animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-img,svg{max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5.4vw,56px)}
-h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
-h3{font-size:20px;margin-bottom:6px}
-p{margin:0 0 12px;max-width:68ch}
-.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.draft{background:var(--sun);color:#121a33;font-size:14px;text-align:center;padding:8px 16px}
-.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#121a33;border-radius:6px;padding:2px 8px;margin-bottom:10px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
-.logo span{font-family:"Nunito Sans",sans-serif;font-weight:600;font-size:13px;color:var(--soft)}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
-nav ul a{text-decoration:none;padding:10px 0;display:inline-block}
-nav ul a:hover{color:var(--cob)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--cob);background:var(--cob);color:#fff;cursor:pointer;font:700 16px "Nunito Sans",sans-serif}
-.btn:hover{background:var(--cobd);border-color:var(--cobd)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--cob);color:var(--cob)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
-.hero{background:var(--cob);color:#fff;padding-bottom:0}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
-.hero p{color:#e3e8ff;font-size:19px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn{background:var(--sun);border-color:var(--sun);color:#121a33}
-.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
-.map{position:relative;height:clamp(300px,38vw,460px);margin-inline:calc(-1*max(5vw,16px))}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.walk{stroke-dasharray:2 14;animation:walk 3s linear infinite}
-@keyframes walk{to{stroke-dashoffset:-32}}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
-.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 56px;align-items:start}
-.ask ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ask li{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border-radius:14px;padding:14px 18px;font-weight:600}
-.ask li::before{content:"";flex:none;width:14px;height:14px;margin-top:6px;border-radius:50%;background:var(--cor)}
-.route{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
-.route li{position:relative;padding-top:64px}
-.route li::before{content:attr(data-n);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);color:#fff;font:700 20px Sora,sans-serif;display:grid;place-items:center}
-.route li span{display:block}
-.route::before{content:"";position:absolute;top:24px;left:24px;right:24px;border-top:3px dashed var(--line)}
-.svc .card{display:flex;flex-direction:column}
-.svc .card p{flex:1}
-.svc .meta{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
-.course{background:var(--sun);color:#121a33}
-.course .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
-.course .tag{background:#121a33;color:var(--sun)}
-.mods{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.mods li{background:#fff;border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
-.mods b{font-family:Sora,sans-serif;white-space:nowrap}
-.mods small{grid-column:2;color:#4a5373;font-size:15px}
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 56px;align-items:center}
-.portrait{aspect-ratio:4/5;border-radius:24px;background:var(--panel);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--soft);padding:20px;font-weight:600}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style-position:outside}
-details p{color:var(--soft)}
-.contact{background:var(--cobd);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px}
-.contact p,.contact dd{color:#dfe4ff}
-.contact dl{margin:20px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px}
-.contact dt{font-weight:700}
-.contact dd{margin:0;overflow-wrap:anywhere}
-form{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px;display:grid;gap:14px}
-label{font-weight:700;font-size:15px;display:grid;gap:6px}
-input,textarea,select{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
-textarea{min-height:110px;resize:vertical}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.ok{background:var(--panel);border-radius:12px;padding:12px 14px;font-weight:600}
-footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}}
-@media(max-width:760px){.hero .top,.ask,.course .wrap,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:320px}}
-@media(max-width:600px){.grid3,.route,.row2{grid-template-columns:minmax(0,1fr)}nav ul{font-size:14px;gap:2px 14px}.map{height:260px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/mapa.css">
 </head>
 <body>
-
-<div class="draft">Borrador de trabajo. Lo marcado con <b>Texto de ejemplo</b> se cambiará por la información real de MAPA.</div>
-
-<nav aria-label="Principal"><div class="wrap">
-  <a class="logo" href="#inicio">MAPA <span>Orientación vocacional</span></a>
-  <ul>
-    <li><a href="#como">Cómo funciona</a></li>
-    <li><a href="#servicios">Servicios</a></li>
-    <li><a href="#curso">Curso</a></li>
-    <li><a href="#quien">Quién soy</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><div class="w"><nav aria-label="Principal">
+  <a class="brand" href="index.html" aria-label="MAPA, inicio"><img src="img/mapa-logo.svg" alt="MAPA"><span>Un viaje hacia ti</span></a>
+  <ul class="links">
+    <li><a href="modelo-mapa.html">Modelo MAPA</a></li>
+    <li><a href="talleres.html">Talleres</a></li>
+    <li><a href="escuelas.html">Escuelas</a></li>
+    <li><a href="sobre-alejandra.html">Sobre Alejandra</a></li>
+    <li><a href="testimonios.html">Testimonios</a></li>
+    <li><a href="recursos.html">Recursos</a></li>
+    <li><a class="btn" href="contacto.html">Empieza tu viaje</a></li>
   </ul>
-</div></nav>
+</nav></div></header>
 
-<header class="hero band" id="inicio">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <span class="tag">Texto de ejemplo</span>
-        <h1>Encuentra tu camino antes de elegir carrera</h1>
-      </div>
-      <div>
-        <p>Acompaño a jóvenes a conocerse, explorar opciones reales y tomar una decisión con la que se sientan seguros. Y a sus familias, a entender el proceso.</p>
-        <div class="ctas">
-          <a class="btn" href="#contacto">Agenda una primera llamada</a>
-          <a class="btn ghost" href="#como">Ver cómo funciona</a>
-        </div>
-      </div>
-    </div>
+<main id="main">
+<section class="w hero">
+  <div>
+    <div class="eb">Orientación vocacional para jóvenes</div>
+    <h1>Descubre quién eres. <em>Elige a dónde vas.</em></h1>
+    <p>Un viaje de seis semanas para elegir carrera con claridad: lo que haces bien, lo que te gusta, lo que el mundo necesita y aquello por lo que te pueden pagar.</p>
+    <div class="ctas"><a class="btn" href="#contacto">Empieza tu viaje</a><a class="btn2" href="#viaje">Conoce el camino</a></div>
+    <div class="note">Grupos de máximo 8 personas, para que nadie se quede atrás · En línea · Sesión final con tu familia</div>
   </div>
-  <div class="map" aria-hidden="true"><svg id="map"></svg></div>
-</header>
+  <div class="art" aria-hidden="true"><div class="sun"></div><div class="blk"></div><div class="cy"></div><img class="brw" src="img/mapa-brujula-blanco.svg" alt=""></div>
+</section>
 
-<section class="band" id="dudas">
-  <div class="wrap ask">
-    <div>
-      <span class="tag">Texto de ejemplo</span>
-      <h2>¿Te suena alguna de estas?</h2>
-      <p>Elegir qué estudiar es una de las primeras decisiones grandes. Es normal no tenerlo claro; lo importante es no decidir a ciegas.</p>
-    </div>
-    <ul>
-      <li>Me gustan muchas cosas y no sé cuál elegir.</li>
-      <li>No sé para qué soy bueno o buena.</li>
-      <li>Ya elegí carrera, pero no estoy seguro de que sea la mía.</li>
-      <li>Mi familia espera algo y yo quiero otra cosa.</li>
-      <li>Entré a una carrera y estoy pensando en cambiarme.</li>
-    </ul>
+<section class="stats" aria-label="MAPA en cifras"><div class="w">
+  <div class="st"><div class="orb" data-n="35" data-pre=""><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45"/><circle class="pl" r="5" cx="50" cy="5"/></svg><div class="num">35</div></div><p><b>años de experiencia</b>formando profesionistas en empresas y universidades</p></div>
+  <div class="st"><div class="orb" data-n="22" data-pre="+"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45"/><circle class="pl" r="5" cx="50" cy="5"/></svg><div class="num">+22</div></div><p><b>grupos</b>que ya hicieron el viaje</p></div>
+  <div class="st"><div class="orb" data-n="150" data-pre="+"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45"/><circle class="pl" r="5" cx="50" cy="5"/></svg><div class="num">+150</div></div><p><b>jóvenes orientados</b>todos llegaron por recomendación</p></div>
+</div></section>
+
+<section class="w sec mani">
+  <div><div class="eb">Por qué MAPA</div><h2 style="margin-top:10px">Elegir carrera no es <span class="mk">adivinar</span>.</h2></div>
+  <div>
+    <p>Tampoco es una prueba que se pasa o se reprueba. Es el primer tramo de un viaje, y nadie debería empezarlo a ciegas.</p>
+    <p>No te vamos a decir qué estudiar. Te vamos a dar una brújula, un mapa y compañía para el camino. Vas a explorar, vas a darte cuenta y vas a ajustar el rumbo.</p>
+    <p class="end">Porque tu vocación no es un destino: es un punto de partida.</p>
   </div>
 </section>
 
-<section class="band" id="como" style="background:var(--panel)">
-  <div class="wrap">
-    <span class="tag">Texto de ejemplo</span>
-    <h2>Cómo funciona el proceso</h2>
-    <p>Un recorrido en cuatro paradas. Cada una tiene un objetivo claro y algo concreto que te llevas.</p>
-    <ol class="route">
-      <li data-n="1" style="--c:#2340c8"><h3>Conocerte</h3><span>Intereses, habilidades, valores y forma de aprender, con herramientas y conversación.</span></li>
-      <li data-n="2" style="--c:#ef5a3c"><h3>Explorar</h3><span>Carreras, universidades y campos de trabajo que encajan contigo, vistos de cerca.</span></li>
-      <li data-n="3" style="--c:#c9930a"><h3>Decidir</h3><span>Comparar opciones con criterios propios y elegir con argumentos, no con presión.</span></li>
-      <li data-n="4" style="--c:#1b8a6b"><h3>Planear</h3><span>Un plan de acción: siguientes pasos, fechas de admisión y cómo prepararte.</span></li>
-    </ol>
+<section class="modelo sec" id="modelo"><div class="w">
+  <div class="sys" id="sys"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="22"/><circle class="ring dash" cx="50" cy="50" r="30"/><circle class="ring" cx="50" cy="50" r="38"/><circle class="ring dash" cx="50" cy="50" r="46"/></svg>
+    <div class="core"><b>Tú</b><small>y tu elección<br>de carrera</small></div></div>
+  <div class="card"><div class="eb">El método</div><h2>El Modelo MAPA</h2><div class="sub">Cuatro preguntas que giran alrededor de ti</div>
+    <p>Inspirado en el IKIGAI, cruza lo que haces bien, lo que te gusta, aquello por lo que te pueden pagar y lo que el mundo necesita. Donde se encuentran aparecen tu pasión, tu profesión, tu vocación y tu misión.</p>
+    <div class="det" aria-live="polite"><h3 id="dt"></h3><p id="dd"></p></div>
+    <div class="prog"><div class="bars" id="bars"></div><button class="pause" id="pz" type="button" aria-label="Pausar">II</button></div>
+    <a class="more" href="modelo-mapa.html">Conoce el Modelo MAPA completo →</a></div>
+</div></section>
+
+<section class="trip sec" id="viaje"><div class="w">
+  <div class="eb">El viaje</div>
+  <h2>Seis semanas, seis etapas</h2>
+  <p>Cada semana das un paso, con tareas cortas y acompañamiento. Equivocarte no es fracasar: es parte del camino.</p>
+  <div class="rw" id="rw">
+  <ol class="route">
+    <li><div class="dot">1</div><small>Sesión 1</small><h3>Prepara tu mochila</h3><p>Cómo te sientes hoy, test OrientaT y tu primera lectura.</p></li>
+    <li><div class="dot">2</div><small>Sesión 2</small><h3>Lee tu brújula</h3><p>Tus estilos de aprendizaje, qué haces bien y qué te gusta.</p></li>
+    <li><div class="dot">3</div><small>Sesión 3</small><h3>Explora el territorio</h3><p>Busca carreras y escucha a profesionistas reales.</p></li>
+    <li><div class="dot">4</div><small>Sesión 4</small><h3>Traza tu ruta</h3><p>Tu Modelo MAPA, tu meta y tu plan de acción.</p></li>
+    <li><div class="dot">5</div><small>Sesión 5 + individual</small><h3>Comparte tu MAPA</h3><p>Presentas tu carrera elegida y la afinas con Alejandra.</p></li>
+    <li><div class="dot">6</div><small>Con tu familia</small><h3>Empieza el camino</h3><p>Tu familia conoce tu MAPA y te acompaña en el arranque.</p></li>
+  </ol>
+  <div class="walker" id="walker" aria-hidden="true"></div>
+  </div>
+  <div class="gets"><b>Lo que te llevas:</b><span>Tu carrera elegida</span><span>Tu plan de acción</span><span>Tu MAPA de orientación vocacional</span></div>
+</div></section>
+
+<section class="who3 sec"><div class="w">
+  <div class="eb">Para quién es</div>
+  <h2 style="margin-top:10px">Una voz, tres conversaciones</h2>
+  <div class="aud">
+    <div class="au"><div class="eb">Jóvenes</div><h3>No necesitas tenerlo todo claro para empezar.</h3><p>Si te gustan muchas cosas, ninguna, o ya elegiste y dudas, este viaje empieza por ti: tus habilidades, lo que te mueve y cómo aprendes.</p><q>Para eso es el viaje.</q><a class="btn" href="#contacto">Empieza tu viaje</a></div>
+    <div class="au"><div class="eb">Mamás y papás</div><h3>Acompaña a tu hijo a descubrir su camino, sin decidir por él.</h3><p>Tu hijo trabaja con método, entrevistas con profesionistas y acompañamiento. Al final, te presenta su MAPA en una sesión con la familia.</p><q>Tu hijo es quien va a ejercer la carrera. Tú puedes ser quien lo acompañe a elegirla.</q><a class="btn2" href="#contacto">Platiquemos sobre tu hijo</a></div>
+    <div class="au"><div class="eb">Escuelas</div><h3>Dale a tus alumnos un método probado para elegir carrera.</h3><p>Talleres para grupos, adaptables a tu calendario escolar, con el Modelo MAPA y la experiencia de 35 años formando profesionistas.</p><q>Orientación vocacional con método, experiencia y resultados que tus alumnos cuentan.</q><a class="btn2" href="escuelas.html">Llévalo a tu escuela</a></div>
+  </div>
+</div></section>
+
+<section class="w sec about">
+  <div class="photo"><img src="img/alejandra-conferencia.jpg" alt="Alejandra Padilla dando una conferencia en el Tec de Monterrey" loading="lazy"></div>
+  <div>
+    <div class="eb">Quién te acompaña</div>
+    <h2>Alejandra Padilla</h2>
+    <p>Soy Alejandra Padilla. Llevo 35 años ayudando a personas a encontrar su lugar en el trabajo: 16 como ejecutiva de Recursos Humanos, 15 como consultora y como profesora en el Tec de Monterrey, la Ibero y el ITESO.</p>
+    <p>En 2020 creé MAPA para acompañar a jóvenes en la decisión que inicia su camino profesional.</p>
+    <blockquote><span class="q">“</span>Mi vocación es <span class="mk">enseñar</span>.<span class="q">”</span></blockquote>
+    <div class="sig">Mtra. Alejandra Padilla Arizpe · Fundadora y coach vocacional de MAPA</div>
+    <a class="btn2" href="sobre-alejandra.html">Conoce mi historia</a>
   </div>
 </section>
 
-<section class="band svc" id="servicios">
-  <div class="wrap">
-    <span class="tag">Texto de ejemplo</span>
-    <h2>Servicios</h2>
-    <p>Formatos para distintas necesidades. Los detalles, duración y precios se confirmarán.</p>
-    <div class="grid3" style="margin-top:22px">
-      <div class="card"><h3>Orientación individual</h3><p>Sesiones uno a uno para recorrer el proceso completo a tu ritmo, con una sesión de cierre con la familia.</p><div class="meta">Formato: en línea o presencial (por confirmar)</div></div>
-      <div class="card"><h3>Curso en línea</h3><p>El proceso en módulos guiados, con ejercicios y material descargable para avanzar desde casa.</p><div class="meta">Formato: en línea, por módulos</div></div>
-      <div class="card"><h3>Talleres para escuelas</h3><p>Sesiones grupales para preparatorias y secundarias que quieren acompañar a sus generaciones.</p><div class="meta">Formato: presencial o en línea (por confirmar)</div></div>
-    </div>
+<section class="w sec tes" style="padding-top:0">
+  <div class="eb">Voces del camino</div>
+  <h2>Lo que dicen quienes ya hicieron el viaje</h2>
+  <div class="tests">
+    <figure class="t"><div class="qm">“</div><p>Me fue de gran ayuda para poder aclarar mi mente y tener mayor certeza de qué quiero hacer con mi futuro.</p><figcaption class="wh"><div class="av">E</div><div><b>Emilio, 17 años</b><small>Guadalajara</small></div></figcaption></figure>
+    <figure class="t"><div class="qm">“</div><p>Una guía y la receta para lograr su meta ideal, para encontrar reflejadas sus habilidades y preferencias en su futuro.</p><figcaption class="wh"><div class="av">P</div><div><b>Paula, 17 años</b><small>Guadalajara</small></div></figcaption></figure>
+    <figure class="t"><div class="qm">“</div><p>Me gustaron los invitados a hablar al taller… es un proceso didáctico y logré decidir en qué voy a estudiar.</p><figcaption class="wh"><div class="av">Y</div><div><b>Yvette, 17 años</b><small>Torreón</small></div></figcaption></figure>
+    <figure class="t"><div class="qm">“</div><p>Me ayudó a abrir los ojos, pero hacia dentro de mí… estoy más segura de a dónde quiero ir y el camino que necesito tomar para llegar.</p><figcaption class="wh"><div class="av">M</div><div><b>Mariana, 18 años</b><small>Torreón</small></div></figcaption></figure>
   </div>
 </section>
 
-<section class="band course" id="curso">
-  <div class="wrap">
-    <div>
-      <span class="tag">Texto de ejemplo</span>
-      <h2>El curso de MAPA</h2>
-      <p>Una ruta paso a paso para descubrir qué estudiar, que puedes tomar desde cualquier lugar. Al terminar tendrás tu propio mapa: tus opciones mejor evaluadas y un plan.</p>
-      <p><a class="btn" href="#contacto" style="background:#121a33;border-color:#121a33">Quiero información del curso</a></p>
-    </div>
-    <ul class="mods">
-      <li><b>Módulo 1</b><span>Quién soy</span><small>Intereses, talentos y valores.</small></li>
-      <li><b>Módulo 2</b><span>El mundo de las carreras</span><small>Áreas, campos laborales y tendencias.</small></li>
-      <li><b>Módulo 3</b><span>Investigar opciones</span><small>Universidades, planes de estudio y entrevistas.</small></li>
-      <li><b>Módulo 4</b><span>Mi decisión y mi plan</span><small>Elegir con criterios y preparar los siguientes pasos.</small></li>
-    </ul>
-  </div>
-</section>
+<div class="ctaw"><section class="cta" id="contacto">
+  <div class="csun" aria-hidden="true"></div>
+  <div><h2>¿Listo para empezar tu viaje?</h2><p>Cuéntanos en qué punto del camino estás y te contamos cuándo inicia el próximo grupo.</p></div>
+  <div class="acts"><a class="btn bm" href="https://wa.me/523331902968" rel="noopener">Escríbele a Alejandra</a><small>WhatsApp 33 3190 2968 · mapaorientacionvocacional@gmail.com</small></div>
+</section></div>
+</main>
 
-<section class="band" id="quien">
-  <div class="wrap about">
-    <div class="portrait">Aquí va una foto de Maria Alejandra</div>
-    <div>
-      <span class="tag">Por completar</span>
-      <h2>Quién soy</h2>
-      <p>Soy Maria Alejandra, fundadora de MAPA. Este espacio contará tu historia, tu formación y por qué te dedicas a la orientación vocacional.</p>
-      <p>Aquí se pondrán tus estudios, certificaciones y experiencia tal como nos los compartas. No se añadirá nada que no venga de ti.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="preguntas" style="background:var(--panel)">
-  <div class="wrap" style="max-width:860px">
-    <span class="tag">Texto de ejemplo</span>
-    <h2>Preguntas frecuentes</h2>
-    <details><summary>¿A partir de qué edad conviene hacer orientación vocacional?</summary><p>Lo ideal es en los últimos semestres de preparatoria, aunque también sirve en secundaria o al pensar en un cambio de carrera.</p></details>
-    <details><summary>¿Participan los papás?</summary><p>El proceso es del joven, pero se incluye a la familia en momentos clave para que todos entiendan la decisión.</p></details>
-    <details><summary>¿Es en línea o presencial?</summary><p>Por confirmar con MAPA.</p></details>
-    <details><summary>¿Cuánto dura y cuánto cuesta?</summary><p>Por confirmar con MAPA.</p></details>
-  </div>
-</section>
-
-<section class="band contact" id="contacto">
-  <div class="wrap">
-    <div>
-      <h2>Platiquemos</h2>
-      <p>Escríbeme y te respondo para agendar una primera llamada sin compromiso.</p>
-      <dl>
-        <dt>Correo</dt><dd>Por definir</dd>
-        <dt>WhatsApp</dt><dd>Por definir</dd>
-        <dt>Redes</dt><dd>Por definir</dd>
-      </dl>
-    </div>
-    <form id="f" name="contacto" method="POST" data-netlify="true">
-      <input type="hidden" name="form-name" value="contacto">
-      <div class="row2">
-        <label for="nombre">Nombre<input id="nombre" name="nombre" required autocomplete="name"></label>
-        <label for="correo">Correo<input id="correo" name="correo" type="email" required autocomplete="email"></label>
-      </div>
-      <label for="quien">Escribo como<select id="quien" name="quien"><option>Estudiante</option><option>Mamá, papá o tutor</option><option>Escuela</option></select></label>
-      <label for="mensaje">Mensaje<textarea id="mensaje" name="mensaje" placeholder="Cuéntame un poco de tu situación"></textarea></label>
-      <button class="btn" type="submit">Enviar</button>
-      <div class="ok" id="ok" hidden>Gracias. En este borrador el formulario aún no envía mensajes; se activará cuando la página esté publicada.</div>
-    </form>
-  </div>
-</section>
-
-<footer><div class="wrap">
-  <span>© <span id="yr"></span> MAPA Orientación Vocacional</span>
-  <span>Aviso de privacidad (por añadir)</span>
-</div></footer>
+<footer>
+<div class="w cols">
+  <div><img src="img/mapa-logo-blanco.svg" alt="MAPA"><div class="slog">MAPA · Un viaje hacia ti</div><p style="opacity:.85;margin-top:6px">Orientación vocacional con el Modelo MAPA. En línea, desde Guadalajara.</p></div>
+  <div><h3>El viaje</h3><ul><li><a href="modelo-mapa.html">Modelo MAPA</a></li><li><a href="talleres.html">Talleres</a></li><li><a href="escuelas.html">Escuelas</a></li><li><a href="recursos.html">Recursos</a></li></ul></div>
+  <div><h3>Platiquemos</h3><ul><li><a href="sobre-alejandra.html">Sobre Alejandra</a></li><li><a href="testimonios.html">Testimonios</a></li><li><a href="https://wa.me/523331902968" rel="noopener">WhatsApp 33 3190 2968</a></li><li><a href="mailto:mapaorientacionvocacional@gmail.com">mapaorientacionvocacional@gmail.com</a></li></ul></div>
+</div>
+<div class="w bot"><span>MAPA · Un viaje hacia ti</span><span>Aviso de privacidad</span></div>
+</footer>
 
 <script>
 {
-  const yr=document.getElementById('yr');yr.textContent=new Date().getFullYear();
-  const f=document.getElementById('f');
-  f.addEventListener('submit',e=>{
-    if(location.hostname.includes('claude')||location.protocol==='file:'||location.hostname===''){e.preventDefault();document.getElementById('ok').hidden=false}
-  });
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Cifras: cuentan y dibujan su órbita al entrar en pantalla
+function runOrb(o){const n=+o.dataset.n,pre=o.dataset.pre,num=o.querySelector('.num'),arc=o.querySelector('.arc'),pl=o.querySelector('.pl');const T=reduce?1:2200,t0=performance.now();
+ function f(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);num.textContent=pre+Math.round(n*e);arc.style.strokeDashoffset=283*(1-e);const a=-Math.PI/2+2*Math.PI*e;pl.setAttribute('cx',50+45*Math.cos(a));pl.setAttribute('cy',50+45*Math.sin(a));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){if(e.target.classList.contains('cta'))e.target.classList.add('in');else runOrb(e.target);io.unobserve(e.target)}},{threshold:.4});
+document.querySelectorAll('.orb').forEach(o=>io.observe(o));io.observe(document.querySelector('.cta'));
 
-  const s=document.getElementById('map');
-  const stops=[{c:'#2340c8',t:'Conocerte'},{c:'#ef5a3c',t:'Explorar'},{c:'#e0a40b',t:'Decidir'},{c:'#1b8a6b',t:'Planear'}];
-  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  const draw=()=>{
-    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;seed=7;
-    const narrow=W<560;
-    const y=t=>H*(.72-.38*t)+Math.sin(t*Math.PI*2.2)*H*.09;
-    const x=t=>W*(.06+.86*t);
-    let d='';for(let i=0;i<=60;i++){const t=i/60;d+=(i?'L':'M')+x(t).toFixed(1)+' '+y(t).toFixed(1)}
-    let hills='';
-    const layer=(base,amp,fill,n)=>{let p=`M0 ${H}`;for(let i=0;i<=n;i++){const xx=W*i/n;p+=` Q${(xx-W/n/2).toFixed(1)} ${(base-amp*(0.5+rnd())).toFixed(1)} ${xx.toFixed(1)} ${base.toFixed(1)}`}return `<path d="${p} L${W} ${H}Z" fill="${fill}"/>`};
-    hills+=layer(H*.42,H*.16,'#3554d6',narrow?4:7);
-    hills+=layer(H*.62,H*.14,'#4565e3',narrow?3:6);
-    hills+=layer(H*.86,H*.1,'#5a78ee',narrow?3:5);
-    let trees='';
-    for(let i=0;i<(narrow?8:18);i++){const tx=rnd()*W,ty=H*(.55+rnd()*.4),r=6+rnd()*10;
-      if(Math.abs(ty-y((tx/W-.06)/.86))<30)continue;
-      trees+=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})"><ellipse cx="3" cy="${r*1.6}" rx="${r}" ry="${r*.3}" fill="#1a2f94" opacity=".45"/><rect x="-1.5" y="${r*.6}" width="3" height="${r}" fill="#1a2f94"/><circle r="${r}" cy="0" fill="#2bb38a"/><path d="M${-r*.6} ${-r*.3}A${r} ${r} 0 0 1 ${r*.3} ${-r*.85}" stroke="#7fe0bf" stroke-width="2" fill="none"/></g>`}
-    const pins=stops.map((p,i)=>{const t=(i+.5)/4.4,px=x(t),py=y(t),lbl=narrow?'':`<text x="0" y="28" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="15" fill="#fff" paint-order="stroke" stroke="#1a2f94" stroke-width="4">${p.t}</text>`;
-      return `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)})"><ellipse cx="0" cy="4" rx="12" ry="4" fill="#1a2f94" opacity=".5"/><path d="M0 0 C-14 -16 -16 -30 0 -38 C16 -30 14 -16 0 0Z" fill="${p.c}" stroke="#fff" stroke-width="2.5"/><circle cy="-25" r="6" fill="#fff"/><text y="-21" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="11" fill="${p.c}">${i+1}</text>${lbl}</g>`}).join('');
-    const fx=x(1),fy=y(1);
-    const flag=`<g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)})"><ellipse cx="6" cy="2" rx="22" ry="6" fill="#1a2f94" opacity=".5"/><rect x="-2" y="-64" width="4" height="66" fill="#fff"/><path d="M2 -64 L44 -54 L2 -42Z" fill="#ffcf3f"/><circle cy="-66" r="4" fill="#ffcf3f"/></g>`;
-    const sun=`<circle cx="${W*.84}" cy="${H*.18}" r="${Math.min(W,H)*.09}" fill="#ffcf3f"/><circle cx="${W*.84}" cy="${H*.18}" r="${Math.min(W,H)*.14}" fill="#ffcf3f" opacity=".18"/>`;
-    s.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    s.innerHTML=sun+hills+trees+`<path d="${d}" fill="none" stroke="#1a2f94" stroke-width="10" stroke-linecap="round" opacity=".35"/><path class="walk" d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`+pins+flag;
-  };
-  const ro=new ResizeObserver(draw);ro.observe(s);
+// Sistema solar del Modelo MAPA
+const A=[{t:'Habilidades',d:'Lo que haces bien. Lo descubrimos con el test OrientaT y tus estilos de aprendizaje.',r:22,s:.00016,a:4.1},
+{t:'Preferencias',d:'Lo que te gusta y te hace perder la noción del tiempo.',r:30,s:-.00011,a:5.5},
+{t:'Sustento',d:'Aquello por lo que te pueden pagar, hoy y en los próximos años.',r:38,s:.00008,a:.6},
+{t:'Trascendencia',d:'Lo que el mundo necesita y donde tú puedes aportar.',r:46,s:-.00006,a:2.4}];
+const sys=document.getElementById('sys'),rings=[...sys.querySelectorAll('.ring')],bars=document.getElementById('bars'),dt=document.getElementById('dt'),dd=document.getElementById('dd'),pz=document.getElementById('pz');
+const rw=document.getElementById('rw'),walker=document.getElementById('walker');
+bars.innerHTML=A.map(()=>'<span><i></i></span>').join('');
+const fills=[...bars.querySelectorAll('i')];
+let cur=0,playing=!reduce,since=performance.now();const D=4500;
+function setPlay(p){playing=p;since=performance.now();pz.textContent=p?'II':'▶';pz.setAttribute('aria-label',p?'Pausar':'Reanudar')}
+function go(i){cur=i;since=performance.now();pills.forEach((p,j)=>p.classList.toggle('on',j===i));rings.forEach((r,j)=>r.classList.toggle('on',j===i));dt.textContent=(i+1)+'. '+A[i].t;dd.textContent=A[i].d;fills.forEach((f,j)=>f.style.width=j<i?'100%':'0')}
+const pills=A.map((x,i)=>{const b=document.createElement('button');b.className='pill';b.type='button';b.innerHTML='<i>'+(i+1)+'</i>'+x.t;b.onclick=()=>{go(i);setPlay(false)};sys.appendChild(b);return b});
+pz.onclick=()=>setPlay(!playing);
+let last=performance.now(),wk=0;
+function tick(t){const dtm=Math.min(64,t-last);last=t;
+ A.forEach((x,i)=>{if(!reduce)x.a+=x.s*dtm;pills[i].style.left=(50+x.r*Math.cos(x.a))+'%';pills[i].style.top=(50+x.r*Math.sin(x.a))+'%'});
+ if(playing){const k=(t-since)/D;fills[cur].style.width=Math.min(100,k*100)+'%';if(k>=1)go((cur+1)%A.length)}
+ if(!reduce&&walker.offsetParent){wk=(wk+dtm/9000)%1;walker.style.transform='translateX('+((rw.clientWidth-56)*wk)+'px)'}
+ requestAnimationFrame(tick)}
+go(0);if(reduce)setPlay(false);requestAnimationFrame(tick);
 }
 </script>
 </body>
