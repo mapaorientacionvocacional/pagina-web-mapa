@@ -68,8 +68,8 @@ def trail(i=0):
     d = TRAILS[i % len(TRAILS)]
     return f'''<div class="trail" aria-hidden="true">
 <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid meet"><defs><mask id="tm"><path class="mask" d="{d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>
-<path class="path" d="{d}" mask="url(#tm)"/><circle class="start" cx="20" cy="{d.split()[1]}" r="7"/>
 <g class="tsun2"><circle class="glow" cx="520" cy="70" r="84"/><circle cx="520" cy="70" r="64"/></g>
+<path class="path" d="{d}" mask="url(#tm)"/><circle class="start" cx="20" cy="{d.split()[1]}" r="7"/>
 <image class="tc" href="img/mapa-brujula-marino.svg" width="108" height="108" x="466" y="16"/></svg></div>'''
 
 def ph(eb, h1, p, i=0):
