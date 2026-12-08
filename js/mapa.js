@@ -13,7 +13,11 @@ document.querySelectorAll('.trail').forEach(tr=>{
   const G=60; // los puntos se detienen antes de la brújula para que no se vean dentro de ella
   const place=(k)=>{const p=path.getPointAtLength(L*k);tc.setAttribute('x',(p.x-54).toFixed(1));tc.setAttribute('y',(p.y-54).toFixed(1));tc.style.transform='rotate('+(-540*(1-k)).toFixed(1)+'deg)'};
   mask.style.strokeDasharray=L;
-  const reveal=(k)=>{mask.style.strokeDashoffset=L-Math.max(0,L*k-G)};
+  // El último punto queda a un espacio (13) del resplandor del sol (radio 84), igual que entre puntos
+  const SP=13,end=path.getPointAtLength(L);let sT=L;
+  while(sT>0){const q=path.getPointAtLength(sT);if(Math.hypot(q.x-end.x,q.y-end.y)>=84+SP+1.5)break;sT-=.5}
+  path.style.strokeDasharray='1 '+(SP-1);path.style.strokeDashoffset=((SP-sT%SP)%SP).toFixed(2);
+  const reveal=(k)=>{mask.style.strokeDashoffset=L-Math.min(sT+.8,Math.max(0,L*k-G))};
   if(reduce){reveal(1);place(1);tr.classList.add('done');return}
   reveal(0);place(0);
   const T=3600,t0=performance.now()+200;
