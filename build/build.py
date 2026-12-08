@@ -122,11 +122,11 @@ venn = '''<div class="venn venn2 venn3" aria-label="Diagrama del Modelo MAPA: cu
 <circle class="el" style="transition-delay:2.0s" cx="280" cy="200" r="110" fill="#2E2E80"/>
 <circle class="el" style="transition-delay:2.8s" cx="120" cy="200" r="110" fill="#2E2E80"/>
 <circle class="el" style="transition-delay:3.6s" cx="200" cy="280" r="110" fill="#009FE3"/>
-<g class="el" style="transition-delay:4.8s" clip-path="url(#vc-t)"><circle cx="280" cy="200" r="110" fill="#0079B3"/></g>
-<g class="el" style="transition-delay:5.0s" clip-path="url(#vc-r)"><circle cx="200" cy="280" r="110" fill="#0079B3"/></g>
-<g class="el" style="transition-delay:5.2s" clip-path="url(#vc-b)"><circle cx="120" cy="200" r="110" fill="#0079B3"/></g>
-<g class="el" style="transition-delay:5.4s" clip-path="url(#vc-l)"><circle cx="200" cy="120" r="110" fill="#0079B3"/></g>
-<g class="lb" style="transition-delay:5.6s" fill="none" stroke="#FCF9F2" stroke-width="1.5"><circle cx="200" cy="120" r="110"/><circle cx="280" cy="200" r="110"/><circle cx="200" cy="280" r="110"/><circle cx="120" cy="200" r="110"/></g>
+<g clip-path="url(#vc-t)"><circle class="el" style="transition-delay:2.0s" cx="280" cy="200" r="110" fill="#0079B3"/></g>
+<g clip-path="url(#vc-t)"><circle class="el" style="transition-delay:2.8s" cx="120" cy="200" r="110" fill="#0079B3"/></g>
+<g clip-path="url(#vc-r)"><circle class="el" style="transition-delay:3.6s" cx="200" cy="280" r="110" fill="#0079B3"/></g>
+<g clip-path="url(#vc-l)"><circle class="el" style="transition-delay:3.6s" cx="200" cy="280" r="110" fill="#0079B3"/></g>
+<g class="lb" style="transition-delay:4.6s" fill="none" stroke="#FCF9F2" stroke-width="1.5"><circle cx="200" cy="120" r="110"/><circle cx="280" cy="200" r="110"/><circle cx="200" cy="280" r="110"/><circle cx="120" cy="200" r="110"/></g>
 <circle class="flash" cx="200" cy="200" r="40" fill="#FFB81C"/>
 <circle class="el" style="transition-delay:0s" cx="200" cy="200" r="40" fill="#FFB81C"/>
 <g font-family="Montserrat,sans-serif" font-weight="800" fill="#fff" text-anchor="middle" font-size="14">
@@ -137,10 +137,10 @@ venn = '''<div class="venn venn2 venn3" aria-label="Diagrama del Modelo MAPA: cu
 <text class="lb" style="transition-delay:.4s" x="200" y="198" font-size="16" fill="#2E2E80">Tú</text></g>
 <g font-family="DM Sans,sans-serif" font-weight="700" fill="#fff" text-anchor="middle" font-size="12">
 <text class="lb" style="transition-delay:.4s" x="200" y="214" fill="#2E2E80">tu carrera</text>
-<text class="lb" style="transition-delay:5.8s" x="262" y="142">Pasión</text>
-<text class="lb" style="transition-delay:6.1s" x="262" y="266">Vocación</text>
-<text class="lb" style="transition-delay:6.4s" x="138" y="266">Misión</text>
-<text class="lb" style="transition-delay:6.7s" x="138" y="142">Profesión</text></g>
+<text class="lb" style="transition-delay:2.6s" x="262" y="142">Pasión</text>
+<text class="lb" style="transition-delay:4.1s" x="262" y="266">Vocación</text>
+<text class="lb" style="transition-delay:4.3s" x="138" y="266">Misión</text>
+<text class="lb" style="transition-delay:3.4s" x="138" y="142">Profesión</text></g>
 </svg></div>'''
 
 areas = [("Habilidades", "Lo que haces bien", "La capacidad de hacer algo con facilidad y bien. Algunas nacen contigo y otras se aprenden con práctica: por eso hablamos de talento en potencia."),
