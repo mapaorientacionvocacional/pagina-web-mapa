@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WA = "https://wa.me/523331902968"
 MAIL = "mapaorientacionvocacional@gmail.com"
 
-NAV = [("modelo-mapa.html", "Modelo MAPA"), ("talleres.html", "Jóvenes"), ("escuelas.html", "Escuelas"),
+NAV = [("talleres.html", "Jóvenes"), ("escuelas.html", "Escuelas"),
        ("sobre-alejandra.html", "Sobre Alejandra"), ("testimonios.html", "Testimonios")]
 
 def head(title, desc):
@@ -42,7 +42,7 @@ FOOT = f'''</main>
 <footer>
 <div class="w cols">
   <div><img src="img/mapa-logo-blanco.svg" alt="MAPA"><div class="slog">MAPA · Un viaje hacia ti</div><p style="opacity:.85;margin-top:6px">Orientación vocacional con el Modelo MAPA. Desde Guadalajara, en línea para jóvenes de cualquier lugar.</p></div>
-  <div><h3>El viaje</h3><ul><li><a href="modelo-mapa.html">Modelo MAPA</a></li><li><a href="talleres.html">Jóvenes</a></li><li><a href="escuelas.html">Escuelas</a></li><li><a href="sobre-alejandra.html">Sobre Alejandra</a></li><li><a href="testimonios.html">Testimonios</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+  <div><h3>El viaje</h3><ul><li><a href="talleres.html">Jóvenes</a></li><li><a href="escuelas.html">Escuelas</a></li><li><a href="sobre-alejandra.html">Sobre Alejandra</a></li><li><a href="testimonios.html">Testimonios</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
   <div class="fc"><h3>Contacto</h3><ul>
     <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></i><div><small>Correo electrónico</small><a href="mailto:mapaorientacionvocacional@gmail.com">mapaorientacionvocacional@gmail.com</a></div></li>
     <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" class="f"/></svg></i><div><small>Instagram</small><a href="https://www.instagram.com/mapaorientacionvocacional/" rel="noopener">@mapaorientacionvocacional</a></div></li>
@@ -146,24 +146,6 @@ game = [
 ]
 
 
-body = ph("El método", "El Modelo <em>MAPA</em>", "Cuatro preguntas que giran alrededor de ti. Inspirado en el IKIGAI y adaptado por Alejandra Padilla para elegir carrera.", 0)
-body += '<section class="w sec two"><div><div class="eb">Cómo funciona</div><h2 style="margin:10px 0 16px">En el centro estás tú</h2>'
-body += '<p class="lead">El modelo cruza cuatro áreas de tu vida. Donde se encuentran aparecen tu pasión, tu profesión, tu vocación y tu misión. Y en el centro, tu elección de carrera.</p>'
-body += '<p style="margin-top:14px">No es un test que te dice qué estudiar. Es un mapa que tú mismo llenas con tus resultados, tus reflexiones y lo que descubres en el camino.</p></div>' + venn + '</section>'
-body += '<section class="dark sec"><div class="w"><div class="eb">Las cuatro áreas</div><h2 style="margin-top:10px">Lo que exploras</h2><div class="grid4">'
-body += "".join(f'<div class="box"><div class="k">{s}</div><h3>{t}</h3><p>{d}</p></div>' for t, s, d in areas)
-body += '</div><h2 style="margin-top:56px">Donde se cruzan</h2><div class="grid4">'
-body += "".join(f'<div class="box"><div class="k">{s}</div><h3>{t}</h3><p>{d}</p></div>' for t, s, d in cross)
-body += '</div></div></section>'
-body += '<section class="w sec"><div class="eb">El viaje</div><h2 style="margin-top:10px">Seis semanas, seis etapas</h2><p class="lead">El hilo de todo el viaje es el Modelo de Alertancia: explorar, darte cuenta y ajustar el rumbo. Por eso equivocarte no es fracasar, sino parte del camino.</p><ol class="steps">'
-body += "".join(f'<li><div class="dot">{i+1}</div><div><small>{s}</small><h3>{t}</h3><p>{d}</p></div><q>{q}</q></li>' for i, (s, t, d, q) in enumerate(steps))
-body += '</ol><div class="gets"><b>Lo que te llevas:</b><span>Tu carrera elegida</span><span>Tu plan de acción</span><span>Tu MAPA de orientación vocacional</span></div></section>'
-body += '<section class="w sec"><div class="two"><div><div class="eb">Las herramientas</div><h2 style="margin-top:10px">Con qué trabajas</h2></div><ul class="chk">'
-body += '<li>Test de orientación vocacional OrientaT, con un año de acceso a la plataforma: reporte de resultados con gráficas, carreras sugeridas según tu perfil y comparativo de carreras.</li>'
-body += '<li>Test de estilos de aprendizaje, con tus gráficas e interpretación.</li><li>Lecturas, una película y entrevistas con profesionistas de distintos campos.</li>'
-body += '<li>Formatos para tu Modelo MAPA y tu plan de acción.</li><li>Seguimiento de tus tareas y chat con Alejandra para resolver dudas.</li></ul></div></section>'
-body += cta("¿Listo para llenar tu MAPA?", "Cuéntame en qué punto del camino estás y te digo cuándo inicia el próximo grupo.")
-page("modelo-mapa.html", "Modelo MAPA · MAPA", "El Modelo MAPA cruza tus habilidades, tus preferencias, lo que te pueden pagar y lo que el mundo necesita para que elijas carrera.", body)
 
 # Juego de los 10 errores (va en Jóvenes)
 import json
@@ -191,6 +173,7 @@ body += '<section class="w sec"><div class="grid3" style="margin-top:0">'
 for t, k, d, items, top in plans:
     body += f'<div class="box plan"><div>{"<span class=\"tag\">" + k + "</span>" if top else "<div class=\"k\">" + k + "</div>"}</div><h3 style="font-size:24px">{t}</h3><p>{d}</p><ul class="chk">' + "".join(f"<li>{x}</li>" for x in items) + f'</ul><a class="{"btn" if top else "btn2"}" href="contacto.html">Pide informes</a></div>'
 body += '</div></section>'
+body += '<section class="w sec two" style="padding-top:0"><div><div class="eb">El Modelo MAPA</div><h2 style="margin:10px 0 16px">Tu carrera nace en el cruce</h2><p class="lead">Lo que haces bien, lo que te mueve, lo que el mundo necesita y aquello por lo que alguien te pagará con gusto. En cualquier modalidad, descubres dónde se cruzan para ti.</p></div>' + venn + '</section>'
 body += '<section class="dark sec"><div class="w two"><div><div class="eb">En todos los talleres</div><h2 style="margin-top:10px">Lo que siempre va en tu mochila</h2></div><ul class="chk">'
 body += '<li>Test OrientaT con un año de acceso: reporte con gráficas, carreras sugeridas según tu perfil, comparativo de carreras y videos de entrevistas con profesionistas.</li>'
 body += '<li>Test de estilos de aprendizaje con tus gráficas.</li><li>Seguimiento y revisión de tus tareas durante el viaje.</li><li>Chat grupal e individual para resolver tus dudas.</li><li>Sesión final con tu familia para presentar tu MAPA.</li></ul></div></section>'
@@ -272,7 +255,7 @@ body += f'''<section class="w sec two"><div><div class="eb">Escríbenos</div><h2
 page("contacto.html", "Contacto · MAPA", "Escríbele a Alejandra por WhatsApp o correo para conocer el próximo grupo de orientación vocacional MAPA.", body)
 
 # ---------------- GRACIAS y 404 ----------------
-body = '<section class="w sec nf"><div><div class="eb">Mensaje enviado</div><h1 style="font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:12px 0 16px">Listo, ya recibimos tu mensaje.</h1><p class="lead">Alejandra te escribe pronto. Mientras, puedes conocer el Modelo MAPA.</p><p style="margin-top:24px"><a class="btn" href="modelo-mapa.html">Conoce el camino</a></p></div></section>'
+body = '<section class="w sec nf"><div><div class="eb">Mensaje enviado</div><h1 style="font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:12px 0 16px">Listo, ya recibimos tu mensaje.</h1><p class="lead">Alejandra te escribe pronto. Mientras, puedes conocer el camino.</p><p style="margin-top:24px"><a class="btn" href="index.html#viaje">Conoce el camino</a></p></div></section>'
 page("gracias.html", "Gracias · MAPA", "Mensaje recibido.", body, cur="")
 body = '<section class="w sec nf"><div><div class="eb">Página no encontrada</div><h1 style="font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:12px 0 16px">Parece que este sendero no lleva a ningún lado.</h1><p class="lead">Regresa al inicio y retoma el camino.</p><p style="margin-top:24px"><a class="btn" href="index.html">Regresa al inicio</a></p></div></section>'
 page("404.html", "Página no encontrada · MAPA", "Este sendero no lleva a ningún lado.", body, cur="")
