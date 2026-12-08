@@ -368,3 +368,15 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 @keyframes spinA{from{transform:rotate(-240deg)}to{transform:rotate(0)}}
 @keyframes spinB{from{transform:rotate(300deg)}to{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){.art2 .ring .r1,.art2 .ring .r2{animation:none}}
+/* Revisión 2: Inicio */
+.au p{margin-bottom:26px}
+.au .btn,.au .btn2{margin-top:auto;align-self:flex-start}
+.trip-c>.eb,.trip-c>h2{text-align:center}
+.trip-c>p{text-align:center;margin-left:auto;margin-right:auto}
+.trip-c .route2 li{text-align:center}
+.trip-c .route2 h3{justify-content:center}
+.trip-c .route2 .dot{margin-left:auto;margin-right:auto}
+.route2 .dot{transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .5s ease}
+.route2 li.lit .dot{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 8px rgba(0,159,227,.18),0 0 22px 6px rgba(0,159,227,.35)}
+.gets{justify-content:space-between}
+@media(max-width:700px){.gets{justify-content:flex-start}}

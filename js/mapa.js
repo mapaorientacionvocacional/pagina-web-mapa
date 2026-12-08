@@ -33,18 +33,24 @@ document.querySelectorAll('.cta,.rise,.venn2').forEach(c=>io.observe(c));
 const wave=document.getElementById('wave');
 if(wave){
   const rw=document.getElementById('rw'),wp=wave.querySelector('.wp'),wm=wave.querySelector('.wmask'),ball=wave.querySelector('.ball'),halo=wave.querySelector('.halo');
-  let L=0,start=null,on=false;
+  let L=0,start=null,on=false,xs=[],px=-1e9;
   const at=(p)=>{ball.setAttribute('cx',p.x);ball.setAttribute('cy',p.y);halo.setAttribute('cx',p.x);halo.setAttribute('cy',p.y)};
   function layout(){
     const r=wave.getBoundingClientRect();if(!r.width)return false;
     const dots=[...rw.querySelectorAll('.dot')].map(d=>{const b=d.getBoundingClientRect();return[b.left+b.width/2-r.left,b.top+b.height/2-r.top]});
     const y=dots[0][1],A=36;let d='M'+dots[0][0].toFixed(1)+' '+y.toFixed(1);
     for(let i=0;i<dots.length-1;i++){const a=dots[i][0],b=dots[i+1][0],w=b-a;d+=' Q'+(a+w/4).toFixed(1)+' '+(y-A).toFixed(1)+' '+(a+w/2).toFixed(1)+' '+y.toFixed(1)+' Q'+(a+3*w/4).toFixed(1)+' '+(y+A).toFixed(1)+' '+b.toFixed(1)+' '+y.toFixed(1)}
+    xs=dots.map(d=>d[0]);px=-1e9;
     wp.setAttribute('d',d);wm.setAttribute('d',d);L=wp.getTotalLength();wm.style.strokeDasharray=L;return true}
+  // Cada número brilla en azul cuando la bolita pasa por él
+  const lis=[...rw.querySelectorAll('.route2 li')];
+  function lite(i){const li=lis[i];if(!li)return;li.classList.remove('lit');void li.offsetWidth;li.classList.add('lit');clearTimeout(li._t);li._t=setTimeout(()=>li.classList.remove('lit'),1100)}
   function frame(t){
     if(!on)return;if(start===null)start=t;
     const T=7000,H=1800,c=(t-start)%(T+H),k=Math.min(1,c/T);
-    wm.style.strokeDashoffset=L*(1-k);at(wp.getPointAtLength(L*k));
+    wm.style.strokeDashoffset=L*(1-k);const p=wp.getPointAtLength(L*k);at(p);
+    if(p.x<px)px=-1e9; // nueva vuelta
+    xs.forEach((x,i)=>{if(px<x-.5&&p.x>=x-.5)lite(i)});px=p.x;
     halo.setAttribute('r',(14+4*Math.sin(t/260)).toFixed(1));
     requestAnimationFrame(frame)}
   function go(){if(!layout()){on=false;return}
