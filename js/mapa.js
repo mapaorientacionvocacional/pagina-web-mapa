@@ -179,11 +179,11 @@ document.body.appendChild(a)}
     if(Math.abs(th-tgt)<.15&&Math.abs(w)<2){th=0;w=0;set();run=false;return}
     requestAnimationFrame(step)}
   const kick=v=>{w+=v;w=Math.max(-1300,Math.min(1300,w));if(!run){run=true;last=performance.now();requestAnimationFrame(step)}};
-  setTimeout(()=>{[br,orb,r1].forEach(e=>e&&(e.style.animation='none'));set();ready=true;
-    // de vez en cuando se asoma a un lado, como antes
-    setInterval(()=>{if(!run&&!document.hidden)kick(90)},9000)},3900);
+  // La animación original se respeta completa; el mouse solo actúa cuando ya terminó
+  const done=()=>br.getAnimations().every(x=>x.animationName!=='seek'||x.playState==='finished');
+  let took=false;const take=()=>{if(took)return true;if(!done())return false;took=true;br.style.animation='none';set();return true};
   a.addEventListener('mousemove',e=>{const t=performance.now();
-    if(ready&&lx!==null&&t-lt<120){const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-lx,dy=e.clientY-ly,dtm=Math.max(8,t-lt);
+    if(lx!==null&&t-lt<120&&take()){const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-lx,dy=e.clientY-ly,dtm=Math.max(8,t-lt);
       // sentido del giro según hacia dónde pasa el mouse alrededor del centro
       const rx=e.clientX-cx,ry=e.clientY-cy,cr=(rx*dy-ry*dx)/(Math.hypot(rx,ry)+40);
       const sp=cr/dtm,tg=Math.sign(sp)*Math.pow(Math.abs(sp),1.4)*480;if(Math.abs(tg)>Math.abs(w)*.5)kick((tg-w)*.5)}
