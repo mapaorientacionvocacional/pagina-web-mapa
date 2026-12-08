@@ -10,11 +10,14 @@ document.querySelectorAll('.menu').forEach(b=>{const l=document.getElementById(b
 // Sendero de las páginas internas: la línea punteada se dibuja y la brújula la recorre hasta orientarse
 document.querySelectorAll('.trail').forEach(tr=>{
   const svg=tr.querySelector('svg'),path=svg.querySelector('.path'),mask=svg.querySelector('.mask'),tc=svg.querySelector('.tc'),L=path.getTotalLength();
-  const place=(k)=>{const p=path.getPointAtLength(L*k);tc.setAttribute('x',(p.x-32).toFixed(1));tc.setAttribute('y',(p.y-32).toFixed(1));tc.style.transform='rotate('+(-540*(1-ease(k))).toFixed(1)+'deg)'};
-  if(reduce){place(1);return}
-  mask.style.strokeDasharray=L;mask.style.strokeDashoffset=L;place(0);
+  const G=60; // los puntos se detienen antes de la brújula para que no se vean dentro de ella
+  const place=(k)=>{const p=path.getPointAtLength(L*k);tc.setAttribute('x',(p.x-54).toFixed(1));tc.setAttribute('y',(p.y-54).toFixed(1));tc.style.transform='rotate('+(-540*(1-k)).toFixed(1)+'deg)'};
+  mask.style.strokeDasharray=L;
+  const reveal=(k)=>{mask.style.strokeDashoffset=L-Math.max(0,L*k-G)};
+  if(reduce){reveal(1);place(1);tr.classList.add('done');return}
+  reveal(0);place(0);
   const T=3600,t0=performance.now()+200;
-  (function s(t){const k=Math.max(0,Math.min(1,(t-t0)/T)),e=ease(k);mask.style.strokeDashoffset=L*(1-e);place(e);if(k<1)requestAnimationFrame(s)})(t0);
+  (function s(t){const k=Math.max(0,Math.min(1,(t-t0)/T)),e=ease(k);reveal(e);place(e);if(k<1)requestAnimationFrame(s);else tr.classList.add('done')})(t0);
 });
 
 // Aparecer al entrar en pantalla (.rise flota de abajo hacia arriba, uno por uno)

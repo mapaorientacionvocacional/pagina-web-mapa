@@ -64,7 +64,8 @@ def trail(i=0):
     return f'''<div class="trail" aria-hidden="true">
 <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid meet"><defs><mask id="tm"><path class="mask" d="{d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>
 <path class="path" d="{d}" mask="url(#tm)"/><circle class="start" cx="20" cy="{d.split()[1]}" r="7"/>
-<image class="tc" href="img/mapa-brujula-marino.svg" width="64" height="64" x="488" y="38"/></svg></div>'''
+<g class="tsun2"><circle class="glow" cx="520" cy="70" r="84"/><circle cx="520" cy="70" r="64"/></g>
+<image class="tc" href="img/mapa-brujula-marino.svg" width="108" height="108" x="466" y="16"/></svg></div>'''
 
 def ph(eb, h1, p, i=0):
     return f'''<section class="ph"><div class="w"><div><div class="eb">{eb}</div><h1>{h1}</h1><p>{p}</p></div>{trail(i)}</div></section>
