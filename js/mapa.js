@@ -33,7 +33,7 @@ document.querySelectorAll('.cta,.rise,.venn2').forEach(c=>io.observe(c));
 const wave=document.getElementById('wave');
 if(wave){
   const rw=document.getElementById('rw'),wp=wave.querySelector('.wp'),wm=wave.querySelector('.wmask'),ball=wave.querySelector('.ball'),halo=wave.querySelector('.halo');
-  let L=0,start=null,on=false,xs=[],px=-1e9;
+  let L=0,start=null,on=false,xs=[],px=-1e9,el=0;
   const at=(p)=>{ball.setAttribute('cx',p.x);ball.setAttribute('cy',p.y);halo.setAttribute('cx',p.x);halo.setAttribute('cy',p.y)};
   function layout(){
     const r=wave.getBoundingClientRect();if(!r.width)return false;
@@ -44,18 +44,21 @@ if(wave){
     wp.setAttribute('d',d);wm.setAttribute('d',d);L=wp.getTotalLength();wm.style.strokeDasharray=L;return true}
   // Cada número brilla en azul cuando la bolita pasa por él
   const lis=[...rw.querySelectorAll('.route2 li')];
-  function lite(i){const li=lis[i];if(!li)return;li.classList.remove('lit');void li.offsetWidth;li.classList.add('lit');clearTimeout(li._t);li._t=setTimeout(()=>li.classList.remove('lit'),550)}
+  document.addEventListener('visibilitychange',()=>{lis.forEach(li=>li.classList.remove('lit'));start=null});
+  function lite(i){lis.forEach((li,j)=>{if(j!==i)li.classList.remove('lit')});const li=lis[i];if(!li)return;li.classList.remove('lit');void li.offsetWidth;li.classList.add('lit');clearTimeout(li._t);li._t=setTimeout(()=>li.classList.remove('lit'),550)}
   function frame(t){
     if(!on)return;if(start===null)start=t;
-    const T=4800,H=1400,c=(t-start)%(T+H),k=Math.min(1,c/T);
+    // Tiempo acumulado con pasos cortos: si la pestaña se oculta, la animación sigue donde se quedó
+    el+=Math.min(40,Math.max(0,t-start));start=t;
+    const T=4800,H=1400,c=el%(T+H),k=Math.min(1,c/T);
     wm.style.strokeDashoffset=L*(1-k);const p=wp.getPointAtLength(L*k);at(p);
     if(p.x<px)px=-1e9; // nueva vuelta
-    xs.forEach((x,i)=>{if(px<x-.5&&p.x>=x-.5)lite(i)});px=p.x;
+    let hit=-1;xs.forEach((x,i)=>{if(px<x-.5&&p.x>=x-.5)hit=i});if(hit>=0)lite(hit);px=p.x;
     halo.setAttribute('r',(14+4*Math.sin(t/260)).toFixed(1));
     requestAnimationFrame(frame)}
   function go(){if(!layout()){on=false;return}
     if(reduce){wm.style.strokeDashoffset=0;at(wp.getPointAtLength(L));return}
-    if(!on){on=true;start=null;requestAnimationFrame(frame)}}
+    if(!on){on=true;start=null;el=0;requestAnimationFrame(frame)}}
   new IntersectionObserver(es=>{if(es[0].isIntersecting)go()},{threshold:.3}).observe(rw);
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{on=false;go()},200)});
 }
