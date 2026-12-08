@@ -469,3 +469,7 @@ footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
 .enf h3{font-size:18px;line-height:1.25}
 .trail.t-testimonios .tsun2{transform:translateY(80px);transition:opacity 2.2s ease,transform 3.2s cubic-bezier(.25,.6,.3,1)}
 .trail.t-testimonios.done .tsun2{transform:none}
+.pics4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.pics4 div{border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--ar)}
+.pics4 img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+@media(max-width:900px){.pics4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
