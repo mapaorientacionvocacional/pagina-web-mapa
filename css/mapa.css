@@ -405,3 +405,12 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 .trip-c .route2 small{margin-bottom:6px}
 .who3+.ctaw{padding-top:clamp(48px,6vw,72px)}
 .plan>p{margin-bottom:22px}.plan .btn,.plan .btn2{margin-top:auto;align-self:flex-start}
+/* Pie de página con contacto e íconos */
+footer .cols{grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1.2fr)}
+footer .fc ul{gap:14px;margin-bottom:22px}
+footer .fc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start}
+footer .fc i svg{width:20px;height:20px;display:block;margin-top:2px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer .fc i svg .f{fill:var(--c);stroke:none}
+footer .fc small{display:block;font-size:13px;opacity:.65;margin-bottom:1px}
+footer .fc a,footer .fc span{font-size:16px;opacity:1}
+footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
