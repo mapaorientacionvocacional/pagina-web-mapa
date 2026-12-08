@@ -30,3 +30,5 @@ if(f){f.addEventListener('submit',e=>{
 });
 const q=new URLSearchParams(location.search).get('soy');if(q){const s=document.getElementById('soy');if(s)s.value=q}}
 }
+// Sobre Alejandra: M·A·P·A se abre en su nombre completo
+{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.mapa-name').forEach(el=>setTimeout(()=>el.classList.add('on'),r?0:1400))}

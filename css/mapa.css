@@ -243,3 +243,17 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 .nf{min-height:60vh;display:flex;align-items:center}
 @media(max-width:900px){.ph .w,.two{grid-template-columns:minmax(0,1fr)}.trail{height:220px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:56px minmax(0,1fr)}.steps q{grid-column:2}.errs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid4,.grid2,.f .row{grid-template-columns:minmax(0,1fr)}.trail{height:180px}.trail .brw{width:90px}.trail .tsun{width:80px;height:80px}}
+/* Nombre: M·A·P·A se abre en María Alejandra Padilla Arizpe */
+.mapa-name{display:inline}
+.mapa-name .wd{display:inline-block;white-space:nowrap;transition:margin 1.4s cubic-bezier(.3,1.4,.5,1)}
+.mapa-name .ini{display:inline-block;transform-origin:50% 80%}
+.mapa-name .ini.ci{color:var(--c)}
+.mapa-name .rest{display:inline-block;max-width:0;overflow:hidden;vertical-align:bottom;opacity:0;transition:max-width 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease .2s}
+.mapa-name.on .wd{margin-right:.28em}
+.mapa-name.on .rest{max-width:6.5em;opacity:1}
+.mapa-name.on .ini{animation:settle 1.6s cubic-bezier(.3,1.6,.5,1) both}
+.mapa-name.on .wd:nth-child(2) .ini{animation-delay:.12s}.mapa-name.on .wd:nth-child(3) .ini{animation-delay:.24s}.mapa-name.on .wd:nth-child(4) .ini{animation-delay:.36s}
+.mapa-name.on .wd:nth-child(2) .rest{transition-delay:.12s}.mapa-name.on .wd:nth-child(3) .rest{transition-delay:.24s}.mapa-name.on .wd:nth-child(4) .rest{transition-delay:.36s}
+.mapa-name::after{content:"";display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--a);margin-left:.05em;vertical-align:.12em;transition:opacity .6s}
+.mapa-name.on::after{opacity:0}
+@keyframes settle{0%{transform:rotate(0)}35%{transform:rotate(-14deg)}65%{transform:rotate(6deg)}100%{transform:rotate(0)}}
