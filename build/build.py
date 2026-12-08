@@ -66,11 +66,11 @@ TRAILS = {
     "escuelas": dict(sx=520, sy=70, done=1800, lines=[dict(d="M20 260 C 140 260, 160 120, 250 140 S 380 260, 440 150 S 500 80, 520 70", t0=0, t1=3600, cmp=1, sun=1)]),
     "contacto": dict(sx=520, sy=70, done=1800, lines=[dict(d="M20 250 C 120 250, 140 170, 230 175 S 330 240, 400 160 S 470 60, 520 70", t0=0, t1=3600, cmp=1, sun=1)]),
     # Testimonios: varias brújulas suben, una tras otra; al alinearse se juntan en una y sale el sol
-    "testimonios": dict(sx=270, sy=92, done=3300, merge="2500,900", lines=[
-        dict(d="M90 290 C 98 250, 82 210, 90 170", t0=0, t1=1300, cm=0),
-        dict(d="M210 290 C 218 250, 202 210, 210 170", t0=380, t1=1680, cm=1),
-        dict(d="M330 290 C 338 250, 322 210, 330 170", t0=760, t1=2060, cm=2),
-        dict(d="M450 290 C 458 250, 442 210, 450 170", t0=1140, t1=2440, cm=3),
+    "testimonios": dict(sx=270, sy=70, done=2900, lines=[
+        dict(d="M90 296 L 90 196", t0=0, t1=1300, cm=0),
+        dict(d="M210 296 L 210 196", t0=380, t1=1680, cm=1),
+        dict(d="M330 296 L 330 196", t0=760, t1=2060, cm=2),
+        dict(d="M450 296 L 450 196", t0=1140, t1=2440, cm=3),
     ]),
 }
 
