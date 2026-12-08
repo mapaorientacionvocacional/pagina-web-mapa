@@ -111,12 +111,12 @@ cross = [("Pasión", "Habilidades + preferencias", "Haces bien algo que disfruta
          ("Profesión u oficio", "Habilidades + sustento", "Lo que sabes hacer y alguien valora. Se aprende en la escuela o en la práctica."),
          ("Vocación", "Preferencias + trascendencia", "Del latín vocatio, “llamado”: aquello que te da sentido y satisfacción."),
          ("Misión", "Trascendencia + sustento", "Para qué haces lo que haces. Tu norte cuando toca decidir.")]
-steps = [("Sesión 1", "Prepara tu mochila", "Cómo te sientes hoy ante la elección de carrera. Contestas el test OrientaT y el de estilos de aprendizaje, y lees el primer capítulo de “Hablando claro”, de Jack Welch.", "Antes de caminar, mira lo que ya traes."),
-         ("Sesión 2", "Lee tu brújula", "Interpretas tus resultados: tus estilos de aprendizaje, lo que haces bien y lo que te gusta. Empiezas a llenar tu Modelo MAPA.", "Tu brújula ya apunta a algún lado. Aprende a leerla."),
-         ("Sesión 3", "Explora el territorio", "Buscas carreras en la plataforma, conoces el Modelo del talento, escuchas a profesionistas invitados y revisas los 10 errores al elegir carrera.", "Ninguna carrera se conoce desde el folleto."),
-         ("Sesión 4", "Traza tu ruta", "Completas tu Modelo MAPA, defines tu meta y armas tu plan de acción: el objetivo-resultado y los objetivos-proceso para llegar.", "Un objetivo es un sueño con piernas."),
-         ("Sesión 5 + individual", "Comparte tu MAPA", "Presentas tu carrera elegida al grupo y la afinas en una sesión individual con Alejandra.", "Cuando lo dices en voz alta, se vuelve tuyo."),
-         ("Con tu familia", "Empieza el camino", "Le presentas tu MAPA a tu familia. Ellos conocen tu decisión y te acompañan en el arranque.", "Este no es el final del viaje. Es la salida.")]
+steps = [("Módulo 1", "Prepara tu mochila", "Cómo te sientes hoy ante la elección de carrera. Contestas el test OrientaT y el de estilos de aprendizaje, y lees el primer capítulo de “Hablando claro”, de Jack Welch.", "Antes de caminar, mira lo que ya traes."),
+         ("Módulo 2", "Lee tu brújula", "Interpretas tus resultados: tus estilos de aprendizaje, lo que haces bien y lo que te gusta. Empiezas a llenar tu Modelo MAPA.", "Tu brújula ya apunta a algún lado. Aprende a leerla."),
+         ("Módulo 3", "Explora el territorio", "Buscas carreras en la plataforma, conoces el Modelo del talento, escuchas a profesionistas invitados y revisas los 10 errores al elegir carrera.", "Ninguna carrera se conoce desde el folleto."),
+         ("Módulo 4", "Traza tu ruta", "Completas tu Modelo MAPA, defines tu meta y armas tu plan de acción: el objetivo-resultado y los objetivos-proceso para llegar.", "Un objetivo es un sueño con piernas."),
+         ("Módulo 5 + individual", "Comparte tu MAPA", "Presentas tu carrera elegida al grupo y la afinas en una sesión individual con Alejandra.", "Cuando lo dices en voz alta, se vuelve tuyo."),
+         ("Módulo 6 · con tu familia", "Empieza el camino", "Le presentas tu MAPA a tu familia. Ellos conocen tu decisión y te acompañan en el arranque.", "Este no es el final del viaje. Es la salida.")]
 errors = [("Acelerar la decisión", "Tómate tu tiempo para discernir."),
           ("Elegir sin información", "Investiga opciones y habla con quien trabaja en ese campo."),
           ("Elegir lo que está de moda", "Es una decisión para tu vida, no para la tendencia."),
