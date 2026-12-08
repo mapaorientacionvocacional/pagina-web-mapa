@@ -432,3 +432,9 @@ footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
 .sigc svg .f{fill:var(--cp);stroke:none}
 .cta>div:not(.csun):not(.acts){flex:1 1 420px}.cta .acts{margin-right:clamp(0px,7vw,100px);flex:none}
 .trip-c .rw2{margin-top:60px}
+/* Modelo MAPA en Jóvenes: centrado y sólido */
+.vsec{text-align:center}
+.vsec h2{margin:10px 0 14px}
+.vsec .lead{max-width:640px;margin:0 auto}
+.vsec .venn{max-width:460px;margin:36px auto 0}
+.venn3 .el{transform:scale(.85)}

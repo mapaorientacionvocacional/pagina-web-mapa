@@ -86,25 +86,30 @@ def page(fn, title, desc, body, cur=None):
     open(os.path.join(ROOT, fn), "w").write(head(title, desc) + header(cur or fn) + body + FOOT)
 
 # ---------------- MODELO MAPA ----------------
-venn = '''<div class="venn venn2" aria-label="Diagrama del Modelo MAPA: cuatro círculos que se cruzan y en el centro tú y tu carrera"><svg viewBox="0 0 400 400">
-<g stroke-width="2.5" fill-opacity=".13">
-<circle class="el" style="transition-delay:1.4s" cx="200" cy="120" r="110" fill="#009FE3" stroke="#009FE3"/>
-<circle class="el" style="transition-delay:2.3s" cx="280" cy="200" r="110" fill="#2E2E80" stroke="#2E2E80"/>
-<circle class="el" style="transition-delay:3.2s" cx="200" cy="280" r="110" fill="#009FE3" stroke="#009FE3"/>
-<circle class="el" style="transition-delay:4.1s" cx="120" cy="200" r="110" fill="#2E2E80" stroke="#2E2E80"/></g>
+venn = '''<div class="venn venn2 venn3" aria-label="Diagrama del Modelo MAPA: cuatro círculos que se cruzan y en el centro tú y tu carrera"><svg viewBox="0 0 400 400">
+<defs><clipPath id="vc-t"><circle cx="200" cy="120" r="110"/></clipPath><clipPath id="vc-r"><circle cx="280" cy="200" r="110"/></clipPath><clipPath id="vc-b"><circle cx="200" cy="280" r="110"/></clipPath><clipPath id="vc-l"><circle cx="120" cy="200" r="110"/></clipPath></defs>
+<circle class="el" style="transition-delay:1.2s" cx="200" cy="120" r="110" fill="#009FE3"/>
+<circle class="el" style="transition-delay:2.0s" cx="280" cy="200" r="110" fill="#2E2E80"/>
+<circle class="el" style="transition-delay:2.8s" cx="200" cy="280" r="110" fill="#009FE3"/>
+<circle class="el" style="transition-delay:3.6s" cx="120" cy="200" r="110" fill="#2E2E80"/>
+<g class="el" style="transition-delay:4.8s" clip-path="url(#vc-t)"><circle cx="280" cy="200" r="110" fill="#0079B3"/></g>
+<g class="el" style="transition-delay:5.0s" clip-path="url(#vc-r)"><circle cx="200" cy="280" r="110" fill="#0079B3"/></g>
+<g class="el" style="transition-delay:5.2s" clip-path="url(#vc-b)"><circle cx="120" cy="200" r="110" fill="#0079B3"/></g>
+<g class="el" style="transition-delay:5.4s" clip-path="url(#vc-l)"><circle cx="200" cy="120" r="110" fill="#0079B3"/></g>
+<g class="lb" style="transition-delay:5.6s" fill="none" stroke="#FCF9F2" stroke-width="1.5"><circle cx="200" cy="120" r="110"/><circle cx="280" cy="200" r="110"/><circle cx="200" cy="280" r="110"/><circle cx="120" cy="200" r="110"/></g>
 <circle class="flash" cx="200" cy="200" r="40" fill="#FFB81C"/>
 <circle class="el" style="transition-delay:0s" cx="200" cy="200" r="40" fill="#FFB81C"/>
-<g font-family="Montserrat,sans-serif" font-weight="800" fill="#2E2E80" text-anchor="middle" font-size="14">
-<text class="lb" style="transition-delay:1.8s" x="200" y="58">Habilidades</text>
-<text class="lb" style="transition-delay:2.7s" x="334" y="205" font-size="13">Preferencias</text>
-<text class="lb" style="transition-delay:3.6s" x="200" y="352">Trascendencia</text>
-<text class="lb" style="transition-delay:4.5s" x="66" y="205">Sustento</text>
-<text class="lb" style="transition-delay:.4s" x="200" y="198" font-size="16">Tú</text></g>
-<g font-family="DM Sans,sans-serif" font-weight="700" fill="#0079B3" text-anchor="middle" font-size="12">
+<g font-family="Montserrat,sans-serif" font-weight="800" fill="#fff" text-anchor="middle" font-size="14">
+<text class="lb" style="transition-delay:1.6s" x="200" y="58">Habilidades</text>
+<text class="lb" style="transition-delay:2.4s" x="334" y="205" font-size="13">Preferencias</text>
+<text class="lb" style="transition-delay:3.2s" x="200" y="352">Trascendencia</text>
+<text class="lb" style="transition-delay:4.0s" x="66" y="205">Sustento</text>
+<text class="lb" style="transition-delay:.4s" x="200" y="198" font-size="16" fill="#2E2E80">Tú</text></g>
+<g font-family="DM Sans,sans-serif" font-weight="700" fill="#fff" text-anchor="middle" font-size="12">
 <text class="lb" style="transition-delay:.4s" x="200" y="214" fill="#2E2E80">tu carrera</text>
-<text class="lb" style="transition-delay:5.2s" x="262" y="142">Pasión</text>
-<text class="lb" style="transition-delay:5.7s" x="262" y="266">Vocación</text>
-<text class="lb" style="transition-delay:6.2s" x="138" y="266">Misión</text>
+<text class="lb" style="transition-delay:5.8s" x="262" y="142">Pasión</text>
+<text class="lb" style="transition-delay:6.1s" x="262" y="266">Vocación</text>
+<text class="lb" style="transition-delay:6.4s" x="138" y="266">Misión</text>
 <text class="lb" style="transition-delay:6.7s" x="138" y="142">Profesión</text></g>
 </svg></div>'''
 
@@ -173,7 +178,7 @@ body += '<section class="w sec"><div class="grid3" style="margin-top:0">'
 for t, k, d, items, top in plans:
     body += f'<div class="box plan"><div>{"<span class=\"tag\">" + k + "</span>" if top else "<div class=\"k\">" + k + "</div>"}</div><h3 style="font-size:24px">{t}</h3><p>{d}</p><ul class="chk">' + "".join(f"<li>{x}</li>" for x in items) + f'</ul><a class="{"btn" if top else "btn2"}" href="contacto.html">Pide informes</a></div>'
 body += '</div></section>'
-body += '<section class="w sec two" style="padding-top:0"><div><div class="eb">El Modelo MAPA</div><h2 style="margin:10px 0 16px">Tu carrera nace en el cruce</h2><p class="lead">Lo que haces bien, lo que te mueve, lo que el mundo necesita y aquello por lo que alguien te pagará con gusto. En cualquier modalidad, descubres dónde se cruzan para ti.</p></div>' + venn + '</section>'
+body += '<section class="w sec vsec" style="padding-top:0"><div class="eb">El Modelo MAPA</div><h2>Tú eres el centro de tu decisión</h2><p class="lead">Lo que haces bien, lo que te mueve, lo que el mundo necesita y aquello por lo que alguien te pagará con gusto. En cualquier modalidad, descubres dónde se cruzan para ti.</p>' + venn + '</section>'
 body += '<section class="dark sec"><div class="w two"><div><div class="eb">En todos los talleres</div><h2 style="margin-top:10px">Lo que siempre va en tu mochila</h2></div><ul class="chk">'
 body += '<li>Test OrientaT con un año de acceso: reporte con gráficas, carreras sugeridas según tu perfil, comparativo de carreras y videos de entrevistas con profesionistas.</li>'
 body += '<li>Test de estilos de aprendizaje con tus gráficas.</li><li>Seguimiento y revisión de tus tareas durante el viaje.</li><li>Chat grupal e individual para resolver tus dudas.</li><li>Sesión final con tu familia para presentar tu MAPA.</li></ul></div></section>'
