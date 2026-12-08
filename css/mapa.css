@@ -380,3 +380,16 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 .route2 li.lit .dot{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 8px rgba(0,159,227,.18),0 0 22px 6px rgba(0,159,227,.35)}
 .gets{justify-content:space-between}
 @media(max-width:700px){.gets{justify-content:flex-start}}
+/* Por qué MAPA más cerca de la portada y de Alejandra */
+.hero{padding-bottom:48px}
+.sec.mani{padding-top:clamp(32px,4vw,48px);padding-bottom:clamp(48px,6vw,72px)}
+/* Barra de desplazamiento: una brújula que baja sobre azul marino (solo computadora) */
+@media(min-width:901px) and (pointer:fine){
+  html.has-scrl{scrollbar-width:none}
+  html.has-scrl::-webkit-scrollbar{display:none}
+  .scrl{position:fixed;top:0;right:0;bottom:0;width:24px;background:var(--m);z-index:50;cursor:pointer;touch-action:none}
+  .scrl i{position:absolute;left:1px;top:0;width:22px;height:22px;cursor:grab;will-change:transform}
+  .scrl i img{width:100%;height:100%;display:block}
+  .scrl.drag i{cursor:grabbing}
+  body.has-scrl{padding-right:24px}
+}

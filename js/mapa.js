@@ -106,3 +106,19 @@ const q=new URLSearchParams(location.search).get('soy');if(q){const s=document.g
 // Sobre Alejandra: M·A·P·A se abre en su nombre completo
 document.querySelectorAll('.mapa-name').forEach(el=>setTimeout(()=>el.classList.add('on'),reduce?0:1400));
 }
+// Barra de desplazamiento con brújula (solo computadora)
+if(matchMedia('(min-width:901px) and (pointer:fine)').matches){
+  const bar=document.createElement('div');bar.className='scrl';bar.setAttribute('aria-hidden','true');
+  bar.innerHTML='<i><img src="img/mapa-brujula-blanco.svg" alt=""></i>';document.body.appendChild(bar);
+  document.documentElement.classList.add('has-scrl');document.body.classList.add('has-scrl');
+  const k=bar.querySelector('i'),S=22;
+  const max=()=>document.documentElement.scrollHeight-innerHeight;
+  function upd(){const m=max(),p=m>0?scrollY/m:0,h=bar.clientHeight-S-8;k.style.transform='translateY('+(4+p*h).toFixed(1)+'px) rotate('+(p*720).toFixed(1)+'deg)';bar.style.display=m>0?'':'none'}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  let dy=null;
+  const toY=y=>{const h=bar.clientHeight-S-8;scrollTo(0,Math.max(0,Math.min(1,(y-4-dy)/h))*max())};
+  k.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dy=e.clientY-k.getBoundingClientRect().top;bar.classList.add('drag');k.setPointerCapture(e.pointerId)});
+  k.addEventListener('pointermove',e=>{if(dy!==null)toY(e.clientY)});
+  k.addEventListener('pointerup',()=>{dy=null;bar.classList.remove('drag')});
+  bar.addEventListener('pointerdown',e=>{if(e.target!==bar)return;dy=S/2;toY(e.clientY);dy=null});
+}
