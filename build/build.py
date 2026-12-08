@@ -66,11 +66,11 @@ TRAILS = {
     "escuelas": dict(sx=520, sy=70, done=1800, lines=[dict(d="M20 260 C 140 260, 160 120, 250 140 S 380 260, 440 150 S 500 80, 520 70", t0=0, t1=3600, cmp=1, sun=1)]),
     "contacto": dict(sx=520, sy=70, done=1800, lines=[dict(d="M20 250 C 120 250, 140 170, 230 175 S 330 240, 400 160 S 470 60, 520 70", t0=0, t1=3600, cmp=1, sun=1)]),
     # Testimonios: varias brújulas suben, una tras otra; al alinearse se juntan en una y sale el sol
-    "testimonios": dict(sx=270, sy=70, done=2900, lines=[
-        dict(d="M90 296 L 90 196", t0=0, t1=1300, cm=0),
-        dict(d="M210 296 L 210 196", t0=380, t1=1680, cm=1),
-        dict(d="M330 296 L 330 196", t0=760, t1=2060, cm=2),
-        dict(d="M450 296 L 450 196", t0=1140, t1=2440, cm=3),
+    "testimonios": dict(sx=270, sy=70, done=1500, lines=[
+        dict(d="M90 276 L 90 198", st=(90, 296), t0=0, t1=1300, cm=0),
+        dict(d="M210 276 L 210 198", st=(210, 296), t0=380, t1=1680, cm=1),
+        dict(d="M330 276 L 330 198", st=(330, 296), t0=760, t1=2060, cm=2),
+        dict(d="M450 276 L 450 198", st=(450, 296), t0=1140, t1=2440, cm=3),
     ]),
 }
 
@@ -84,6 +84,7 @@ def trail(v):
         for k in ("cmp", "sun", "hd", "fade", "pause", "mx", "cm"):
             if k in l: att += f' data-{k}="{l[k]}"'
         x0, y0 = d.split()[0][1:], d.split()[1]
+        if "st" in l: x0, y0 = l["st"]
         start = '' if v == "jovenes" and not l.get("cmp") else f'<circle class="start" cx="{x0}" cy="{y0}" r="7"/>'
         hd = '<circle class="hd" r="6"/>' if l.get("hd") else ''
         lines.append(f'<g class="ln" {att}><path class="path" d="{d}" mask="url(#{mid})"/>{start}{hd}</g>')

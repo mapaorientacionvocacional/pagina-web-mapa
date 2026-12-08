@@ -467,3 +467,5 @@ footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
 .enf .ico{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(0,159,227,.16);margin-bottom:16px}
 .enf .ico svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .enf h3{font-size:18px;line-height:1.25}
+.trail.t-testimonios .tsun2{transform:translateY(80px);transition:opacity 2.2s ease,transform 3.2s cubic-bezier(.25,.6,.3,1)}
+.trail.t-testimonios.done .tsun2{transform:none}
