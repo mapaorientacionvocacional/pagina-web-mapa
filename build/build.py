@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WA = "https://wa.me/523331902968"
 MAIL = "mapaorientacionvocacional@gmail.com"
 
-NAV = [("modelo-mapa.html", "Modelo MAPA"), ("talleres.html", "Talleres"), ("escuelas.html", "Escuelas"),
+NAV = [("modelo-mapa.html", "Modelo MAPA"), ("talleres.html", "Jóvenes"), ("escuelas.html", "Escuelas"),
        ("sobre-alejandra.html", "Sobre Alejandra"), ("testimonios.html", "Testimonios")]
 
 def head(title, desc):
@@ -42,7 +42,7 @@ FOOT = f'''</main>
 <footer>
 <div class="w cols">
   <div><img src="img/mapa-logo-blanco.svg" alt="MAPA"><div class="slog">MAPA · Un viaje hacia ti</div><p style="opacity:.85;margin-top:6px">Orientación vocacional con el Modelo MAPA. Desde Guadalajara, en línea para jóvenes de cualquier lugar.</p></div>
-  <div><h3>El viaje</h3><ul><li><a href="modelo-mapa.html">Modelo MAPA</a></li><li><a href="talleres.html">Talleres</a></li><li><a href="escuelas.html">Escuelas</a></li></ul></div>
+  <div><h3>El viaje</h3><ul><li><a href="modelo-mapa.html">Modelo MAPA</a></li><li><a href="talleres.html">Jóvenes</a></li><li><a href="escuelas.html">Escuelas</a></li></ul></div>
   <div><h3>Platiquemos</h3><ul><li><a href="sobre-alejandra.html">Sobre Alejandra</a></li><li><a href="testimonios.html">Testimonios</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="{WA}" rel="noopener">WhatsApp 33 3190 2968</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul></div>
 </div>
 <div class="w bot"><span>MAPA · Un viaje hacia ti</span><span>Aviso de privacidad</span></div>
@@ -179,7 +179,7 @@ faq = [("¿Es un test que me dice qué estudiar?", "No. Usamos pruebas como el O
        ("Soy mamá o papá: ¿cómo participo?", "Acompañando sin decidir en su lugar. Hay una sesión final con la familia donde tu hija/o te presenta su MAPA."),
        ("¿Es en línea? ¿Puedo tomarlo desde mi ciudad?", "Sí. Estoy en Guadalajara, pero los talleres son en línea y están abiertos a jóvenes de cualquier lugar. Si vives en Guadalajara, la sesión individual puede ser presencial."),
        ("¿Cuánto cuesta y cuándo empieza el próximo grupo?", "Escríbeme y te mando fechas y costos actualizados. Los grupos son de máximo 8 personas.")]
-body = ph("Talleres", "Elige cómo quieres <em>viajar</em>", "Todos los talleres siguen el Modelo MAPA. Cambia la compañía y el ritmo.", 1)
+body = ph("Para jóvenes", "Elige cómo quieres <em>viajar</em>", "Todos los talleres siguen el Modelo MAPA. Cambia la compañía y el ritmo.", 1)
 body += '<section class="w sec"><div class="grid3" style="margin-top:0">'
 for t, k, d, items, top in plans:
     body += f'<div class="box plan"><div>{"<span class=\"tag\">" + k + "</span>" if top else "<div class=\"k\">" + k + "</div>"}</div><h3 style="font-size:24px">{t}</h3><p>{d}</p><ul class="chk">' + "".join(f"<li>{x}</li>" for x in items) + f'</ul><a class="{"btn" if top else "btn2"}" href="contacto.html">Pide informes</a></div>'
@@ -191,11 +191,15 @@ body += '<section class="w sec"><div class="eb">Dudas del camino</div><h2 style=
 body += "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
 body += '</div></section>'
 body += cta("¿Qué taller va contigo?", "Cuéntame en qué punto del camino estás y te recomiendo la opción que mejor te queda.")
-page("talleres.html", "Talleres · MAPA", "Talleres de orientación vocacional MAPA: grupal en línea, individual y autodidáctico con acompañamiento.", body)
+page("talleres.html", "Jóvenes · MAPA", "Talleres de orientación vocacional MAPA: grupal en línea, individual y autodidáctico con acompañamiento.", body)
 
 # ---------------- ESCUELAS ----------------
 body = ph("Para escuelas", "Orientación vocacional con <em>método</em> para tus alumnos", "Dale a tus alumnos un método probado para elegir carrera con claridad, adaptable a tu calendario escolar.", 2)
-body += '<section class="w sec two"><div><div class="eb">Lo que proponemos</div><h2 style="margin:10px 0 16px">El Modelo MAPA, en tu escuela</h2><p class="lead">Muchos alumnos que orientar y poco tiempo. Llevamos el mismo viaje que hacen nuestros grupos, adaptado a tus generaciones.</p></div><ul class="chk">'
+body += '<section class="w sec"><div class="eb">Lo que ofrecemos</div><h2 style="margin:10px 0 8px">Dos talleres para tu comunidad escolar</h2><div class="grid2">'
+body += '<div class="box plan"><div class="k">Para alumnos</div><h3 style="font-size:24px">Taller para jóvenes preuniversitarios</h3><p>El viaje MAPA para tus grupos de preparatoria: cada alumno descubre lo que hace bien, lo que le mueve y hacia dónde quiere ir, y sale con su carrera elegida y un plan de acción.</p><a class="btn" href="contacto.html?soy=escuela">Pide informes</a></div>'
+body += '<div class="box plan"><div class="k">Para mamás y papás</div><h3 style="font-size:24px">Taller para padres</h3><p>Herramientas para acompañar a sus hijas e hijos en la elección de carrera: cómo escuchar, cómo apoyar y cómo no decidir en su lugar.</p><a class="btn2" href="contacto.html?soy=escuela">Pide informes</a></div>'
+body += '</div></section>'
+body += '<section class="w sec two" style="padding-top:0"><div><div class="eb">Flexible para tu escuela</div><h2 style="margin:10px 0 16px">El Modelo MAPA, a tu medida</h2><p class="lead">Muchos alumnos que orientar y poco tiempo. Armamos el formato con lo que tu escuela necesita.</p></div><ul class="chk">'
 body += '<li>Talleres para grupos, en línea o presenciales, adaptables a tu calendario escolar.</li><li>Tests de orientación vocacional y de estilos de aprendizaje para cada alumno.</li><li>Trabajo con el Modelo MAPA y plan de acción individual.</li><li>Entrevistas con profesionistas de distintos campos.</li><li>Opción de sesión con familias.</li></ul></section>'
 body += '<section class="dark sec"><div class="w"><div class="eb">Por qué MAPA</div><h2 style="margin-top:10px">Método, experiencia y resultados que tus alumnos cuentan</h2><div class="grid3">'
 body += '<div class="box"><div class="k">Experiencia</div><h3>35 años formando profesionistas</h3><p>En empresas trasnacionales, consultoría y como profesora en el Tec de Monterrey, la Ibero y el ITESO.</p></div>'

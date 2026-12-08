@@ -404,3 +404,4 @@ form.f{background:#fff;border:1px solid var(--l);border-radius:24px;padding:clam
 .trip-c .gets{margin-top:60px}
 .trip-c .route2 small{margin-bottom:6px}
 .who3+.ctaw{padding-top:clamp(48px,6vw,72px)}
+.plan>p{margin-bottom:22px}.plan .btn,.plan .btn2{margin-top:auto;align-self:flex-start}
