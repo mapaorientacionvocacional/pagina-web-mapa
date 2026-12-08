@@ -473,3 +473,16 @@ footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
 .pics4 div{border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--ar)}
 .pics4 img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 @media(max-width:900px){.pics4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* Ajustes para celular */
+@media(max-width:900px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){
+  footer .cols{grid-template-columns:minmax(0,1fr);gap:28px}
+  footer .cols>div{grid-column:auto!important}
+  footer .fc .btn{white-space:nowrap}
+  .cta{padding-bottom:150px}
+  .csun{width:180px;height:180px;right:-40px;bottom:-70px}
+  .sigc a{font-size:14px;overflow-wrap:anywhere}
+  .chan a span{font-size:14px;overflow-wrap:normal;word-break:break-word}
+  .wa-fab{width:46px;height:46px;left:12px;bottom:12px}
+}
+#errores .lead{margin-top:14px}
