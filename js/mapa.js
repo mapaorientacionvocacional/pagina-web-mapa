@@ -1,23 +1,87 @@
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Sendero: la línea punteada se dibuja y aparecen huellas a lo largo
+const ease=k=>1-Math.pow(1-k,3);
+
+// Menú en pantallas medianas y chicas
+document.querySelectorAll('.menu').forEach(b=>{const l=document.getElementById(b.getAttribute('aria-controls'));
+  b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  l.addEventListener('click',e=>{if(e.target.closest('a')){l.classList.remove('open');b.setAttribute('aria-expanded',false)}})});
+
+// Sendero de las páginas internas: la línea punteada se dibuja y la brújula la recorre hasta orientarse
 document.querySelectorAll('.trail').forEach(tr=>{
-  const svg=tr.querySelector('svg'),path=svg.querySelector('.path'),L=path.getTotalLength();
-  const n=9;let fps='';
-  for(let i=1;i<=n;i++){const d=L*i/(n+1),p=path.getPointAtLength(d),q=path.getPointAtLength(Math.min(L,d+2)),ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+90,side=i%2?-9:9;
-    fps+='<g class="fp" data-i="'+i+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+ang.toFixed(1)+') translate('+side+' 0)"><ellipse rx="3.2" ry="5.2"/><ellipse cy="-8" rx="2.4" ry="2.4"/></g>'}
-  svg.insertAdjacentHTML('beforeend',fps);
-  const f=[...svg.querySelectorAll('.fp')];
-  if(reduce){f.forEach(x=>x.classList.add('on'));return}
-  path.style.strokeDasharray='1 12';
-  const mask=svg.querySelector('.mask');
-  mask.style.strokeDasharray=L;mask.style.strokeDashoffset=L;
-  const T=3200,t0=performance.now();
-  (function s(t){const k=Math.min(1,(t-t0)/T);mask.style.strokeDashoffset=L*(1-k);f.forEach((x,i)=>{if(k>(i+1)/(n+1))x.classList.add('on')});if(k<1)requestAnimationFrame(s)})(t0);
+  const svg=tr.querySelector('svg'),path=svg.querySelector('.path'),mask=svg.querySelector('.mask'),tc=svg.querySelector('.tc'),L=path.getTotalLength();
+  const place=(k)=>{const p=path.getPointAtLength(L*k);tc.setAttribute('x',(p.x-32).toFixed(1));tc.setAttribute('y',(p.y-32).toFixed(1));tc.style.transform='rotate('+(-540*(1-ease(k))).toFixed(1)+'deg)'};
+  if(reduce){place(1);return}
+  mask.style.strokeDasharray=L;mask.style.strokeDashoffset=L;place(0);
+  const T=3600,t0=performance.now()+200;
+  (function s(t){const k=Math.max(0,Math.min(1,(t-t0)/T)),e=ease(k);mask.style.strokeDashoffset=L*(1-e);place(e);if(k<1)requestAnimationFrame(s)})(t0);
 });
-// Sol del cierre
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.4});
-document.querySelectorAll('.cta').forEach(c=>io.observe(c));
+
+// Aparecer al entrar en pantalla (.rise flota de abajo hacia arriba, uno por uno)
+const io=new IntersectionObserver(es=>{
+  const vis=es.filter(e=>e.isIntersecting).map(e=>e.target);
+  vis.filter(x=>x.classList.contains('rise')).forEach((x,i)=>{x.style.transitionDelay=(i*220)+'ms';x.classList.add('in')});
+  vis.filter(x=>!x.classList.contains('rise')).forEach(x=>x.classList.add('in'));
+  vis.forEach(x=>io.unobserve(x));
+},{threshold:.25});
+document.querySelectorAll('.cta,.rise,.venn2').forEach(c=>io.observe(c));
+
+// El viaje (inicio): sendero ondulado que se dibuja junto con la bola azul
+const wave=document.getElementById('wave');
+if(wave){
+  const rw=document.getElementById('rw'),wp=wave.querySelector('.wp'),wm=wave.querySelector('.wmask'),ball=wave.querySelector('.ball'),halo=wave.querySelector('.halo');
+  let L=0,start=null,on=false;
+  const at=(p)=>{ball.setAttribute('cx',p.x);ball.setAttribute('cy',p.y);halo.setAttribute('cx',p.x);halo.setAttribute('cy',p.y)};
+  function layout(){
+    const r=wave.getBoundingClientRect();if(!r.width)return false;
+    const dots=[...rw.querySelectorAll('.dot')].map(d=>{const b=d.getBoundingClientRect();return[b.left+b.width/2-r.left,b.top+b.height/2-r.top]});
+    const y=dots[0][1],A=36;let d='M'+dots[0][0].toFixed(1)+' '+y.toFixed(1);
+    for(let i=0;i<dots.length-1;i++){const a=dots[i][0],b=dots[i+1][0],w=b-a;d+=' Q'+(a+w/4).toFixed(1)+' '+(y-A).toFixed(1)+' '+(a+w/2).toFixed(1)+' '+y.toFixed(1)+' Q'+(a+3*w/4).toFixed(1)+' '+(y+A).toFixed(1)+' '+b.toFixed(1)+' '+y.toFixed(1)}
+    wp.setAttribute('d',d);wm.setAttribute('d',d);L=wp.getTotalLength();wm.style.strokeDasharray=L;return true}
+  function frame(t){
+    if(!on)return;if(start===null)start=t;
+    const T=7000,H=1800,c=(t-start)%(T+H),k=Math.min(1,c/T);
+    wm.style.strokeDashoffset=L*(1-k);at(wp.getPointAtLength(L*k));
+    halo.setAttribute('r',(14+4*Math.sin(t/260)).toFixed(1));
+    requestAnimationFrame(frame)}
+  function go(){if(!layout()){on=false;return}
+    if(reduce){wm.style.strokeDashoffset=0;at(wp.getPointAtLength(L));return}
+    if(!on){on=true;start=null;requestAnimationFrame(frame)}}
+  new IntersectionObserver(es=>{if(es[0].isIntersecting)go()},{threshold:.3}).observe(rw);
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{on=false;go()},200)});
+}
+
+// Juego: ¿esquivas los 10 errores al elegir carrera?
+const g=document.getElementById('game'),gd=document.getElementById('game-data');
+if(g&&gd){
+  const Q=JSON.parse(gd.textContent);let n=0,res=[];
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const score=()=>res.filter(Boolean).length;
+  const bar=()=>'<div class="pbar">'+Q.map((_,i)=>'<i class="'+(i in res?(res[i]?'gy':'gn'):i===n?'now':'')+'"></i>').join('')+'</div>';
+  function show(){
+    const q=Q[n],opts=Math.random()<.5?[[q.ok,1],[q.x,0]]:[[q.x,0],[q.ok,1]];
+    g.innerHTML='<div class="top"><span>Situación '+(n+1)+' de '+Q.length+'</span><span class="sc">Buen rumbo: '+score()+'</span></div>'+bar()+
+      '<p class="sit">'+esc(q.s)+'</p><p class="ask">¿Qué haces?</p><div class="opts">'+opts.map(o=>'<button class="opt" type="button" data-ok="'+o[1]+'">'+esc(o[0])+'</button>').join('')+'</div><div class="fb"></div>';
+    g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(b)));
+  }
+  function pick(b){
+    const good=b.dataset.ok==='1',q=Q[n];res[n]=good;
+    g.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.ok==='1')o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+    g.querySelector('.sc').textContent='Buen rumbo: '+score();
+    g.querySelector('.pbar').outerHTML=bar();
+    g.querySelector('.fb').innerHTML='<div class="rev"><b>'+(good?'¡Buen rumbo! Esquivaste el error '+(n+1)+': '+esc(q.e)+'.':'Cuidado: ahí caíste en el error '+(n+1)+': '+esc(q.e)+'.')+'</b>'+esc(q.tip)+'</div>'+
+      '<button class="btn nx" type="button">'+(n<Q.length-1?'Siguiente situación':'Ver mi resultado')+'</button>';
+    const nx=g.querySelector('.nx');nx.focus({preventScroll:true});nx.addEventListener('click',()=>{n++;n<Q.length?show():end()});
+  }
+  function end(){
+    const ok=score();
+    const msg=ok===Q.length?'¡Brújula perfecta! Sabes esquivar los diez errores.':ok>=7?'Vas por muy buen rumbo. Repasa los que se te escaparon.':'Buen comienzo: ahora ya los conoces, y eso te ahorra vueltas.';
+    g.innerHTML='<div class="end"><div class="eb">Tu resultado</div><div class="score">'+ok+' de '+Q.length+'</div><p class="lead" style="margin-top:10px">'+msg+'</p><ol>'+Q.map(q=>'<li><b>'+esc(q.e)+'.</b> '+esc(q.tip)+'</li>').join('')+'</ol><button class="btn" type="button" id="again">Jugar otra vez</button></div>';
+    g.querySelector('#again').addEventListener('click',()=>{n=0;res=[];show()});
+  }
+  show();
+}
+
 // Formulario de contacto
 const f=document.getElementById('form');
 if(f){f.addEventListener('submit',e=>{
@@ -29,6 +93,7 @@ if(f){f.addEventListener('submit',e=>{
   if(local){e.preventDefault();document.getElementById('ok').hidden=false;f.querySelector('button').disabled=true}
 });
 const q=new URLSearchParams(location.search).get('soy');if(q){const s=document.getElementById('soy');if(s)s.value=q}}
-}
+
 // Sobre Alejandra: M·A·P·A se abre en su nombre completo
-{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.mapa-name').forEach(el=>setTimeout(()=>el.classList.add('on'),r?0:1400))}
+document.querySelectorAll('.mapa-name').forEach(el=>setTimeout(()=>el.classList.add('on'),reduce?0:1400));
+}
