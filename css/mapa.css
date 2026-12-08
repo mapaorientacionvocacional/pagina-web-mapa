@@ -461,3 +461,9 @@ footer .fc .btn{font-size:15px;min-height:44px;padding:10px 22px}
 @media(prefers-reduced-motion:reduce){.psun i{animation:none;opacity:1}.trail.tcl .tc{opacity:1;transform:none}}
 /* Sobre Alejandra: el nombre en un solo renglón, protagonista */
 .ph-sol h1{white-space:nowrap;font-size:min(74px,calc((100vw - 48px)/17));letter-spacing:-.02em}
+
+/* Sobre Alejandra: Mi enfoque */
+.enf-l{max-width:760px;margin:14px 0 34px;color:#fff;opacity:.9}
+.enf .ico{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(0,159,227,.16);margin-bottom:16px}
+.enf .ico svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.enf h3{font-size:18px;line-height:1.25}
