@@ -137,10 +137,10 @@ venn = '''<div class="venn venn2 venn3" aria-label="Diagrama del Modelo MAPA: cu
 <text class="lb" style="transition-delay:.4s" x="200" y="198" font-size="16" fill="#2E2E80">Tú</text></g>
 <g font-family="DM Sans,sans-serif" font-weight="700" fill="#fff" text-anchor="middle" font-size="12">
 <text class="lb" style="transition-delay:.4s" x="200" y="214" fill="#2E2E80">tu carrera</text>
-<text class="lb" style="transition-delay:2.6s" x="262" y="142">Pasión</text>
-<text class="lb" style="transition-delay:4.1s" x="262" y="266">Vocación</text>
-<text class="lb" style="transition-delay:4.3s" x="138" y="266">Misión</text>
-<text class="lb" style="transition-delay:3.4s" x="138" y="142">Profesión</text></g>
+<text class="lb" style="transition-delay:5.0s" x="262" y="142">Pasión</text>
+<text class="lb" style="transition-delay:5.6s" x="262" y="266">Vocación</text>
+<text class="lb" style="transition-delay:5.9s" x="138" y="266">Misión</text>
+<text class="lb" style="transition-delay:5.3s" x="138" y="142">Profesión</text></g>
 </svg></div>'''
 
 areas = [("Habilidades", "Lo que haces bien", "La capacidad de hacer algo con facilidad y bien. Algunas nacen contigo y otras se aprenden con práctica: por eso hablamos de talento en potencia."),
