@@ -158,17 +158,19 @@ body += '</div></div></section>'
 body += '<section class="w sec"><div class="eb">El viaje</div><h2 style="margin-top:10px">Seis semanas, seis etapas</h2><p class="lead">El hilo de todo el viaje es el Modelo de Alertancia: explorar, darte cuenta y ajustar el rumbo. Por eso equivocarte no es fracasar, sino parte del camino.</p><ol class="steps">'
 body += "".join(f'<li><div class="dot">{i+1}</div><div><small>{s}</small><h3>{t}</h3><p>{d}</p></div><q>{q}</q></li>' for i, (s, t, d, q) in enumerate(steps))
 body += '</ol><div class="gets"><b>Lo que te llevas:</b><span>Tu carrera elegida</span><span>Tu plan de acción</span><span>Tu MAPA de orientación vocacional</span></div></section>'
-import json
-body += '<section class="who3 sec" id="errores"><div class="w"><div class="eb">Juego · Para no perderte</div><h2 style="margin-top:10px">¿Esquivas los 10 errores al elegir carrera?</h2><p class="lead">Diez situaciones reales. En cada una elige qué harías y descubre si vas por buen rumbo.</p>'
-body += '<div class="game" id="game" aria-live="polite"><noscript><ol class="errs">' + "".join(f'<li><div><b>{t}</b><span>{d}</span></div></li>' for t, d in errors) + '</ol></noscript></div>'
-body += '<script type="application/json" id="game-data">' + json.dumps([dict(s=a, x=b, ok=c, e=d, tip=e) for a, b, c, d, e in game], ensure_ascii=False) + '</script>'
-body += '</div></section>'
 body += '<section class="w sec"><div class="two"><div><div class="eb">Las herramientas</div><h2 style="margin-top:10px">Con qué trabajas</h2></div><ul class="chk">'
 body += '<li>Test de orientación vocacional OrientaT, con un año de acceso a la plataforma: reporte de resultados con gráficas, carreras sugeridas según tu perfil y comparativo de carreras.</li>'
 body += '<li>Test de estilos de aprendizaje, con tus gráficas e interpretación.</li><li>Lecturas, una película y entrevistas con profesionistas de distintos campos.</li>'
 body += '<li>Formatos para tu Modelo MAPA y tu plan de acción.</li><li>Seguimiento de tus tareas y chat con Alejandra para resolver dudas.</li></ul></div></section>'
 body += cta("¿Listo para llenar tu MAPA?", "Cuéntame en qué punto del camino estás y te digo cuándo inicia el próximo grupo.")
 page("modelo-mapa.html", "Modelo MAPA · MAPA", "El Modelo MAPA cruza tus habilidades, tus preferencias, lo que te pueden pagar y lo que el mundo necesita para que elijas carrera.", body)
+
+# Juego de los 10 errores (va en Jóvenes)
+import json
+GAME = '<section class="who3 sec" id="errores"><div class="w"><div class="eb">Juego · Para no perderte</div><h2 style="margin-top:10px">¿Esquivas los 10 errores al elegir carrera?</h2><p class="lead">Diez situaciones reales. En cada una elige qué harías y descubre si vas por buen rumbo.</p>'
+GAME += '<div class="game" id="game" aria-live="polite"><noscript><ol class="errs">' + "".join(f'<li><div><b>{t}</b><span>{d}</span></div></li>' for t, d in errors) + '</ol></noscript></div>'
+GAME += '<script type="application/json" id="game-data">' + json.dumps([dict(s=a, x=b, ok=c, e=d, tip=e) for a, b, c, d, e in game], ensure_ascii=False) + '</script>'
+GAME += '</div></section>'
 
 # ---------------- TALLERES ----------------
 plans = [("Taller grupal en línea", "El más solicitado", "Viajas con un grupo de máximo 8 personas, para que nadie se quede atrás.",
@@ -192,6 +194,7 @@ body += '</div></section>'
 body += '<section class="dark sec"><div class="w two"><div><div class="eb">En todos los talleres</div><h2 style="margin-top:10px">Lo que siempre va en tu mochila</h2></div><ul class="chk">'
 body += '<li>Test OrientaT con un año de acceso: reporte con gráficas, carreras sugeridas según tu perfil, comparativo de carreras y videos de entrevistas con profesionistas.</li>'
 body += '<li>Test de estilos de aprendizaje con tus gráficas.</li><li>Seguimiento y revisión de tus tareas durante el viaje.</li><li>Chat grupal e individual para resolver tus dudas.</li><li>Sesión final con tu familia para presentar tu MAPA.</li></ul></div></section>'
+body += GAME
 body += '<section class="w sec"><div class="eb">Dudas del camino</div><h2 style="margin:10px 0 18px">Preguntas frecuentes</h2><div class="faq">'
 body += "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
 body += '</div></section>'
