@@ -1,8 +1,5 @@
 # Sitio de la plataforma de alumnos (independiente de la página web).
-# En Netlify: Base directory = plataforma, Publish directory = plataforma, sin comando de build.
-[build]
-  publish = "."
-
+# En Netlify: Base directory = plataforma, Publish directory vacío (igual que la base), sin comando de build.
 [[headers]]
   for = "/*"
   [headers.values]
