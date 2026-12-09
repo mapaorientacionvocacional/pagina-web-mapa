@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi MAPA</title>
+<link rel="icon" href="img/mapa-icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <img src="img/mapa-logo-blanco.svg" alt="MAPA">
+  <nav id="nav" hidden>
+    <a href="#camino">Mi camino</a>
+    <a href="#reportes">Mis reportes</a>
+    <a href="admin.html" id="toAdmin" hidden>Panel</a>
+    <button type="button" id="salir">Salir</button>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="view" id="v-cargando"><p class="lead">Cargando tu camino…</p></section>
+  <section class="view" id="v-entrar"></section>
+  <section class="view" id="v-sin"></section>
+  <section class="view" id="v-camino">
+    <span class="chip" id="gchip"></span>
+    <h1 style="margin-top:12px" id="hola"></h1>
+    <p class="lead" id="sig"></p>
+    <div class="trail"><div class="fig"><svg id="trail" role="img" aria-label="Sendero de seis módulos"></svg></div></div>
+    <div class="list" id="list"></div>
+  </section>
+  <section class="view" id="v-modulo"></section>
+  <section class="view" id="v-reportes">
+    <h1>Mis reportes</h1>
+    <p class="lead">Esta carpeta es solo tuya. Aquí Alejandra sube tus resultados personales conforme avanzas.</p>
+    <div style="margin-top:26px" id="reps"></div>
+  </section>
+</main>
+<script type="module" src="js/alumno.js"></script>
+</body>
+</html>

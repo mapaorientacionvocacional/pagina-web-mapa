@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel MAPA</title>
+<link rel="icon" href="img/mapa-icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="panel">
+<aside class="side">
+  <img src="img/mapa-logo-blanco.svg" alt="MAPA">
+  <div class="tag">Panel de Alejandra</div>
+  <div id="menu" hidden style="display:contents">
+    <a href="#grupos">Grupos</a>
+    <a href="#nuevo">Nuevo grupo</a>
+    <a href="#materiales">Materiales</a>
+    <a href="#egresados">Egresados</a>
+    <a href="#automatizaciones">Automatizaciones</a>
+    <div class="foot"><a href="index.html">Ver como alumno</a><button type="button" id="salir">Salir</button></div>
+  </div>
+</aside>
+<main>
+  <section class="view" id="v-cargando"><p class="lead">Cargando…</p></section>
+  <section class="view" id="v-entrar"></section>
+  <section class="view" id="v-noadmin"><div class="empty"><h2>Esta cuenta no es administradora</h2><p>Entra con el correo de MAPA. <button class="btn ghost sm" type="button" id="salir2">Salir</button></p></div></section>
+
+  <section class="view" id="v-grupos">
+    <div class="row" style="justify-content:space-between">
+      <div><h1>Tus grupos</h1><p class="lead">Elige un grupo para ver su calendario y sus alumnos. Cada módulo se abre solo el día de su sesión.</p></div>
+      <a class="btn" href="#nuevo">+ Nuevo grupo</a>
+    </div>
+    <label class="row" style="margin-top:14px;font-weight:400"><input type="checkbox" id="verArch" style="min-height:0"> Mostrar grupos archivados</label>
+    <div class="groups" id="groups"></div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <section class="view" id="v-nuevo">
+    <h1>Nuevo grupo</h1>
+    <p class="lead">Captura la primera sesión y la frecuencia; te propongo las 6 fechas y después puedes mover cualquiera desde el grupo.</p>
+    <form class="grid card" id="newForm" style="margin-top:22px">
+      <label>Nombre del grupo<input id="nName" required placeholder="Grupo Febrero 2027"></label>
+      <label>Tipo<select id="nType"><option value="grupo">Grupo (hasta 8)</option><option value="individual">Individual</option><option value="autodidacta">Autodidáctico con acompañamiento</option></select></label>
+      <label>Primera sesión (Módulo 1)<input id="nStart" type="date" required></label>
+      <label>Hora de la sesión<input id="nTime" type="time" value="18:00" required></label>
+      <label>Frecuencia<select id="nFreq"><option value="7">Cada semana</option><option value="14">Cada dos semanas</option></select></label>
+      <label>Hora en que se abre cada módulo<span>El mismo día de la sesión, hora de Ciudad de México</span><input id="nRel" type="time" value="07:00" required></label>
+      <div class="full"><h3 style="margin-bottom:10px">Fechas propuestas</h3><div class="prev" id="nPrev"></div></div>
+      <label class="full">Alumnos<span>Uno por renglón: nombre y correo. Por ejemplo: Sofía Pérez sofia@correo.com</span><textarea id="nMails"></textarea></label>
+      <div class="full row"><button class="btn" type="submit">Guardar grupo</button><a class="btn ghost" href="#grupos">Cancelar</a></div>
+    </form>
+  </section>
+
+  <section class="view" id="v-materiales">
+    <h1>Materiales del curso</h1>
+    <p class="lead">Lo que subas aquí lo ven todos los grupos cuando se abre su módulo. Si reemplazas un archivo, todos ven la versión nueva. Los videos van como enlace de YouTube "no listado".</p>
+    <div class="mods" id="mods"></div>
+  </section>
+
+  <section class="view" id="v-egresados">
+    <div class="row" style="justify-content:space-between">
+      <div><h1>Egresados</h1><p class="lead">Tu base permanente. Cuando un grupo termina su Módulo 6, sus alumnos pasan aquí solos y se quedan aunque borres el grupo. Puedes escribir directo en las columnas.</p></div>
+      <button class="btn ghost" type="button" id="csv">Copiar como tabla (Excel)</button>
+    </div>
+    <div class="row" style="margin:22px 0 14px">
+      <input id="q" type="search" placeholder="Buscar por nombre, carrera o ciudad" aria-label="Buscar egresados" style="flex:1 1 260px">
+      <select id="fy" aria-label="Año de egreso"></select>
+    </div>
+    <div class="card" style="padding:8px 16px"><table class="stack"><thead><tr><th>Nombre</th><th>Correo</th><th>Grupo</th><th>Egreso</th><th>Carrera elegida</th><th>¿Le sirvió?</th><th>Testimonio</th></tr></thead><tbody id="egr"></tbody></table></div>
+    <p class="lead" id="egrCount" style="font-size:14px;margin-top:12px"></p>
+  </section>
+
+  <section class="view" id="v-automatizaciones">
+    <h1>Automatizaciones</h1>
+    <p class="lead">Tareas que corren solas. Los correos automáticos empiezan a salir cuando conectemos el dominio de MAPA; mientras, aquí decides cuáles estarán activos.</p>
+    <div class="auto" id="auto"></div>
+  </section>
+</main>
+<dialog id="dlg"><form method="dialog"><h2 id="dlgT"></h2><p id="dlgP" style="margin:0"></p><div class="row"><button class="btn" value="ok" id="dlgOk">Sí</button><button class="btn ghost" value="no">Cancelar</button></div></form></dialog>
+<dialog id="dlgL"><form method="dialog" id="dlgLf"><h2>Enlace de YouTube</h2><label>Pega el enlace<input id="dlgLu" type="url" placeholder="https://youtu.be/…"></label><div class="row"><button class="btn" value="ok">Guardar</button><button class="btn ghost" value="no">Cancelar</button></div></form></dialog>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

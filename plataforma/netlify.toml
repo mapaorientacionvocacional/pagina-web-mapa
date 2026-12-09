@@ -1,0 +1,12 @@
+# Sitio de la plataforma de alumnos (independiente de la página web).
+# En Netlify: Base directory = plataforma, Publish directory = plataforma, sin comando de build.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
