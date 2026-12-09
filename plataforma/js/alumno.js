@@ -1,4 +1,4 @@
-import { sb, esc, parseD, fmtD, estadoFecha, toast } from './config.js';
+import { sb, esc, parseD, isoD, addD, fmtD, estadoFecha, toast } from './config.js';
 import { montarLogin } from './login.js';
 
 const IC = { pptx:['#E07B39','PPT'], pdf:['#2E2E80','PDF'], video:['#009FE3','▶'], img:['#8E9297','IMG'], xlsx:['#2E8B57','XLS'], docx:['#2B579A','DOC'], link:['#0079B3','URL'] };
@@ -11,13 +11,14 @@ function show(name) {
   document.querySelectorAll('#nav a[href^="#"]').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (name === 'modulo' ? 'camino' : name)));
 }
 
-async function cargar() {
+async function cargar(uid) {
   const [{ data: al }, { data: adm }, { data: mods }] = await Promise.all([
-    sb.from('alumnos').select('id,nombre,email,estado,grupo_id,grupos(nombre,tipo,hora_sesion,hora_liberacion,zona)').maybeSingle(),
+    sb.from('alumnos').select('id,nombre,email,estado,grupo_id,grupos(nombre,tipo,hora_sesion,hora_liberacion,zona)').eq('user_id', uid).maybeSingle(),
     sb.rpc('es_admin'),
     sb.from('modulos').select('*').order('numero')
   ]);
   document.getElementById('toAdmin').hidden = !adm;
+  if (!al && adm) return vistaPrevia(mods || []);
   if (!al) return { sin: true, admin: !!adm };
   const [{ data: fechas }, { data: mats }, { data: reps }] = await Promise.all([
     sb.from('fechas_grupo').select('modulo,fecha').eq('grupo_id', al.grupo_id),
@@ -30,6 +31,40 @@ async function cargar() {
     return { ...m, fecha: f?.fecha || null, st: f ? estadoFecha(f.fecha, g.hora_liberacion, g.zona) : 'lock' };
   });
   return { al, g, M, mats: mats || [], reps: reps || [], admin: !!adm };
+}
+
+// Vista previa para la administradora: un grupo de ejemplo (fechas relativas a hoy) o uno real.
+async function vistaPrevia(mods) {
+  const [{ data: grupos }, { data: mats }] = await Promise.all([
+    sb.from('grupos').select('id,nombre,tipo,hora_sesion,hora_liberacion,zona,archivado').order('creado', { ascending: false }),
+    sb.from('materiales').select('*').order('orden')
+  ]);
+  const gs = (grupos || []).filter(g => !g.archivado);
+  const elegido = sessionStorage.getItem('mapa-preview') || 'ejemplo';
+  let g, fechas;
+  const real = gs.find(x => x.id === elegido);
+  if (real) {
+    g = real;
+    fechas = (await sb.from('fechas_grupo').select('modulo,fecha').eq('grupo_id', g.id)).data || [];
+  } else {
+    g = { nombre: 'Grupo de ejemplo', hora_liberacion: '07:00', zona: 'America/Mexico_City' };
+    const hoy = parseD(new Intl.DateTimeFormat('en-CA', { timeZone: g.zona }).format(new Date()));
+    fechas = [1,2,3,4,5,6].map(n => ({ modulo: n, fecha: isoD(addD(hoy, (n - 3) * 7)) }));
+  }
+  const M = mods.map(m => { const f = fechas.find(x => x.modulo === m.numero);
+    return { ...m, fecha: f?.fecha || null, st: f ? estadoFecha(f.fecha, g.hora_liberacion, g.zona) : 'lock' }; });
+  return { al: { nombre: 'Alumno de prueba' }, g, M, mats: (mats || []).filter(x => x.activo !== false), reps: [], admin: true, preview: { gs, elegido: real ? real.id : 'ejemplo' } };
+}
+
+function barraPreview() {
+  const b = document.getElementById('pbar');
+  if (!D.preview) { b.hidden = true; return; }
+  b.hidden = false;
+  b.innerHTML = `<b>Vista previa como alumno.</b> Así lo verá un alumno del grupo:
+    <select id="psel"><option value="ejemplo">Grupo de ejemplo (módulos 1–2 abiertos, 3 hoy)</option>${D.preview.gs.map(g => `<option value="${g.id}">${esc(g.nombre)}</option>`).join('')}</select>
+    <a href="admin.html">Volver al panel</a>`;
+  const sel = document.getElementById('psel'); sel.value = D.preview.elegido;
+  sel.onchange = async () => { sessionStorage.setItem('mapa-preview', sel.value); show('cargando'); D = await vistaPrevia(D.M.map(({ fecha, st, ...m }) => m)); route(); };
 }
 
 const label = m => !m.fecha ? 'Fecha por definir' : m.st === 'today' ? 'Se abrió hoy' : m.st === 'open' ? 'Disponible' : 'Se abre el ' + fmtD(parseD(m.fecha));
@@ -117,6 +152,7 @@ function renderReportes() {
 
 function route() {
   if (!D) return;
+  barraPreview();
   const h = location.hash.slice(1) || 'camino';
   if (h.startsWith('modulo-')) { show('modulo'); renderModulo(+h.split('-')[1]); }
   else if (h === 'reportes') { show('reportes'); renderReportes(); }
@@ -128,7 +164,7 @@ async function iniciar(session) {
   if (!session) { nav.hidden = true; D = null; show('entrar');
     montarLogin(document.getElementById('v-entrar'), { titulo: 'Tu viaje sigue aquí.', texto: 'Entra con el correo que registraste en MAPA. Te mandamos un enlace para entrar, sin contraseñas que recordar.' }); return; }
   nav.hidden = false; show('cargando');
-  const r = await cargar();
+  const r = await cargar(session.user.id);
   if (r.sin) { D = null; show('sin'); document.getElementById('v-sin').innerHTML = `<div class="empty"><h2>${r.admin ? 'Entraste como administradora' : 'Tu correo aún no tiene grupo'}</h2><p>${r.admin ? '<a href="admin.html">Ir al panel</a>.' : 'Pídele a Alejandra que te asigne a tu grupo.'}</p></div>`; return; }
   D = r; route();
 }
