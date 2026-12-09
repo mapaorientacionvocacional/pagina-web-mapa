@@ -11,3 +11,4 @@ cada alumno solo ve los módulos de su grupo cuya fecha ya llegó y sus propios 
 ## Netlify
 
 Sitio `mapa-alumnos`: Base directory vacío, Publish directory `plataforma`, sin comando de build. Rama de producción `plataforma`, borrador `borrador-alumnos`.
+Borrador: https://borrador-alumnos--mapa-alumnos.netlify.app (branch deploy gratis). Publicada: https://mapa-alumnos.netlify.app (cada deploy = 15 créditos).
