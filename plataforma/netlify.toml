@@ -1,5 +1,5 @@
 # Sitio de la plataforma de alumnos (independiente de la página web).
-# En Netlify: Base directory = plataforma, Publish directory vacío (igual que la base), sin comando de build.
+# En Netlify: Base directory vacío, Publish directory = plataforma, sin build. Los encabezados viven en _headers.
 [[headers]]
   for = "/*"
   [headers.values]
